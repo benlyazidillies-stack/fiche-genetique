@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche interactive génétique moléculaire</title>
+<meta name="claude:search" content="Fiche de révision interactive de génétique moléculaire des eucaryotes (L3 BBCP, UBFC). Elle contient les chapitres 1 à 5 avec un mode mémorisation, 125 flashcards et un QCM de 94 questions, plus les méthodes de TD et de calcul.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap">
+<style>
+:root{
+  --bg:#f5f2ea; --surface:#fffdf8; --surface2:#efeadd; --fg:#1c2a2c; --muted:#5a6a6c; --line:#d9d2c1;
+  --accent:#0d6a61; --accent-ink:#ffffff; --accent-soft:#d9eee8; --cloze:#b9c9c4;
+  --warn:#9a4a12; --warn-soft:#fbe9d8; --key:#0d6a61; --key-soft:#e2f1ec;
+  --good:#23703a; --good-soft:#dcf1e1; --bad:#a82820; --bad-soft:#fbe0dd;
+  --shadow:0 1px 2px rgba(40,50,40,.08),0 4px 14px rgba(40,50,40,.06);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111819; --surface:#1a2325; --surface2:#222d2f; --fg:#e6ece9; --muted:#9bacaa; --line:#2f3d3f;
+    --accent:#4fc4b2; --accent-ink:#082320; --accent-soft:#1d3a36; --cloze:#3d5350;
+    --warn:#f2a56a; --warn-soft:#352719; --key:#4fc4b2; --key-soft:#183330;
+    --good:#74d08a; --good-soft:#18331f; --bad:#ff8f86; --bad-soft:#3b1d1b;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111819; --surface:#1a2325; --surface2:#222d2f; --fg:#e6ece9; --muted:#9bacaa; --line:#2f3d3f;
+  --accent:#4fc4b2; --accent-ink:#082320; --accent-soft:#1d3a36; --cloze:#3d5350;
+  --warn:#f2a56a; --warn-soft:#352719; --key:#4fc4b2; --key-soft:#183330;
+  --good:#74d08a; --good-soft:#18331f; --bad:#ff8f86; --bad-soft:#3b1d1b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;margin:0;padding-inline:16px;padding-block:0 56px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:900px;margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.25;text-wrap:balance;margin:0}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:12px 0;border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:16px}
+.top-in{max-width:900px;margin-inline:auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{font-size:1.2rem;font-weight:650;letter-spacing:-.01em}
+.brand small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.82rem;color:var(--muted);flex:none}
+.iconbtn:hover{color:var(--fg)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--fg);font-weight:650}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tab{flex:1;border:0;background:transparent;padding:10px 6px;font-weight:600;font-size:.92rem;color:var(--muted);border-bottom:3px solid transparent;border-radius:0}
+.tab[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main{padding-block:20px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:2px 8px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:550;color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-block:10px 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 14px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.muted{color:var(--muted)}
+.meter{height:6px;border-radius:99px;background:var(--surface2);overflow:hidden;flex:1;min-width:120px}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.hint{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+
+/* fiche */
+.chtitle{font-size:1.6rem;margin-block:6px 4px}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-block:14px;box-shadow:var(--shadow)}
+.sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-h h3{font-size:1.18rem;min-width:0;flex:1 1 240px}
+.master{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:600;color:var(--muted);flex:none}
+.master[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.body{margin-top:10px;min-width:0}
+.body ul,.body ol{padding-left:1.2em;margin:.5em 0}
+.body li{margin-block:.4em}
+.body li::marker{color:var(--accent)}
+.tw{overflow-x:auto;margin-block:12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.key,.warn{border-left:4px solid var(--key);background:var(--key-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin-block:12px;font-size:.95rem}
+.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.key b,.warn b{font-weight:650}
+.cl{font:inherit;color:inherit;background:var(--accent-soft);border:0;border-radius:.3em;padding:0 .25em;margin:0;display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+button.cl{cursor:pointer}
+.mem button.cl:not(.on){color:transparent;background:var(--cloze);user-select:none;-webkit-user-select:none}
+.mem button.cl:not(.on):hover{filter:brightness(.92)}
+.rec-cover{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px;color:var(--muted);font-size:.92rem}
+.secnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:24px}
+
+/* flashcards */
+.deck{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:8px}
+.fcard{width:100%;max-width:640px;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:var(--shadow);position:relative}
+.fcard .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.fcard .txt{font-family:var(--serif);font-size:1.35rem;line-height:1.4}
+.fcard.back{border-color:var(--accent);background:var(--key-soft)}
+.fcard.back .txt{font-family:var(--sans);font-size:1.05rem;line-height:1.6}
+.fcard .tag{position:absolute;top:14px;right:16px;font-size:.74rem;color:var(--muted)}
+.fcard.flip{animation:fl .28s ease}
+@keyframes fl{from{transform:rotateX(70deg);opacity:.3}to{transform:none;opacity:1}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:44px}
+.kbd{font-size:.8rem;color:var(--muted);text-align:center}
+kbd{font:inherit;font-size:.75rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:640px;margin:8px auto;text-align:center}
+.sum h2{font-size:1.4rem;margin-bottom:6px}
+.big{font-family:var(--serif);font-size:3rem;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+
+/* qcm */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-block:12px}
+.panel h3{font-size:1.05rem;margin-bottom:8px}
+.qhead{display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.qtext{font-family:var(--serif);font-size:1.3rem;line-height:1.4;margin:6px 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .l{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.ko{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--good-soft);color:var(--fg);border-left:4px solid var(--good)}
+.fb.ko{background:var(--bad-soft);color:var(--fg);border-left:4px solid var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-block:14px 0}
+.dot{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:600;padding:0}
+.dot.a{background:var(--accent-soft);border-color:var(--accent)}
+.dot[aria-current="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.navrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
+.rows{display:grid;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(80px,140px) 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.rv{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);margin-block:10px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv p{margin:.3em 0;font-size:.92rem}
+.lead{display:grid;gap:4px;margin-block:8px}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:480px){
+  .qtext{font-size:1.12rem}.fcard{padding:22px 16px;min-height:230px}.fcard .txt{font-size:1.2rem}
+  .chtitle{font-size:1.35rem}.sec{padding:14px}
+  .tab{font-size:.84rem;padding-inline:2px}
+  .row{grid-template-columns:90px 1fr auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><h1><small>Génétique moléculaire des eucaryotes</small>Fiche interactive</h1><button type="button" class="iconbtn" id="theme" aria-label="Changer le thème clair ou sombre">Clair / sombre</button></div>
+  <p class="stats" id="stats" aria-live="polite"></p>
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="tab" data-tab="fiche">Fiche</button>
+    <button type="button" class="tab" data-tab="cards">Flashcards</button>
+    <button type="button" class="tab" data-tab="qcm">QCM</button>
+  </nav>
+</div></header>
+<main class="wrap"><div id="view"></div></main>
+<script>
+// Contenu de la fiche. {{terme}} = terme masquable en mode mémorisation. **gras**.
+const CHAPTERS = [
+{id:'ch1', short:'Ch.1 ADN', title:'Chapitre 1 · Structure et propriétés de l\'ADN', sections:[
+ {id:'s1_1', title:'Flux de l\'information et matériel génétique', blocks:[
+  {t:'ul', items:[
+   'Dogme central (Crick) : ADN → {{transcription}} → ARN → {{traduction}} → protéines. L\'ADN se {{réplique}}. Le flux va dans un seul sens.',
+   'Exception : certains virus ont leur information dans l\'ARN ; la {{transcriptase inverse}} (reverse transcriptase, cas du VIH) fait de l\'ADN à partir d\'ARN.',
+   'Eucaryotes : transcription dans le {{noyau}}, traduction dans le {{cytoplasme}} (séparées). Procaryotes : transcription et traduction {{simultanées}}.']},
+  {t:'table', head:['Qui ?','Résultat'], rows:[
+   ['1944 · Avery, MacLeod, McCarty','Le principe transformant des bactéries est l\'{{ADN}} : des bactéries R deviennent S, sauf si l\'ADN de l\'extrait est détruit par une DNase.'],
+   ['Chargaff (≈ 1950)','{{A = T}} et {{C = G}} ; le rapport (A+T)/(C+G) varie selon l\'espèce.'],
+   ['1951-52 · Franklin et Wilkins','Diffraction des rayons X : « {{photo 51}} », figure en croix d\'une hélice.'],
+   ['1952 · Hershey et Chase','Phage T2. Le {{S35}} (protéines) reste dans le surnageant ; le {{P32}} (ADN) est dans le culot : l\'ADN entre dans la bactérie.'],
+   ['1953 · Watson et Crick','Modèle de la {{double hélice}} (Nobel 1962 avec Wilkins).']]}]},
+ {id:'s1_2', title:'Nucléotides et liaisons chimiques', blocks:[
+  {t:'ul', items:[
+   'Nucléotide = {{base}} + {{désoxyribose}} + {{phosphate}}. Le désoxyribose n\'a pas de OH en {{2\'}} (c\'est la différence avec le ribose de l\'ARN).',
+   '**Purines** (A, G) : 2 cycles. **Pyrimidines** (C, T) : 1 cycle.',
+   'Liaison {{phosphodiester}} : entre le OH en 3\' d\'un nucléotide et le phosphate en 5\' du suivant (squelette). Liaison {{N-glycosidique}} : base–sucre (C1\'–N9 pour une purine, C1\'–N1 pour une pyrimidine). Liaison {{hydrogène}} : entre les bases des deux brins.',
+   'Appariements : A–T par {{2}} liaisons hydrogène ; G–C par {{3}} liaisons hydrogène.',
+   'Polarité : extrémité 5\' = phosphate libre ; extrémité 3\' = {{OH}} libre. On écrit toujours de 5\' vers 3\'.',
+   'Modifications épigénétiques (réversibles, après la synthèse) : {{5-méthylcytosine}} (ADN méthyltransférase), N6-méthyladénine, 5-hydroxyméthylcytosine.',
+   'La {{tautomérie}} (céto/énol, amino/imino) permet des mésappariements rares : source de mutations à la réplication.']}]},
+ {id:'s1_3', title:'La double hélice : formes B, A et Z', blocks:[
+  {t:'ul', items:[
+   'Deux chaînes {{antiparallèles}}, enroulées autour d\'un axe commun. Bases à l\'intérieur, phosphates à l\'extérieur. Un grand sillon et un petit sillon ; les protéines se fixent surtout dans le {{grand sillon}}.']},
+  {t:'table', head:['','Forme B','Forme A','Forme Z'], rows:[
+   ['Bases par tour','{{10}}','11 à 12','12'],
+   ['Sens du pas','droite','droite','{{gauche}}'],
+   ['Conditions','cellules, hydratée (Watson et Crick)','déshydratée','ADN méthylé, squelette en zigzag']]},
+  {t:'key', x:'Forme B : diamètre {{20 Å (2 nm)}} ; distance entre bases {{3,4 Å (0,34 nm)}} ; pas de l\'hélice {{34 Å (3,4 nm)}} ; rotation de 36° entre deux bases.'}]},
+ {id:'s1_4', title:'Dénaturation, hybridation, Tm', blocks:[
+  {t:'ul', items:[
+   'Dénaturation = rupture des liaisons {{hydrogène}} (chauffage in vitro, protéines in vivo). Elle est réversible : renaturation. C\'est le principe de la PCR (dénaturation, hybridation, élongation).',
+   'On suit la dénaturation par l\'absorbance à {{260 nm}}. {{Effet hyperchrome}} : un ADN simple brin absorbe plus qu\'un double brin (bases accessibles).',
+   '**Tm** (température de fusion) : moitié des molécules en simple brin. La Tm augmente avec le {{pourcentage de GC}} (3 liaisons H au lieu de 2).',
+   'Stringence {{forte}} = température élevée + NaCl faible (favorise la dénaturation). Stringence faible = température basse + NaCl élevé (favorise l\'hybridation).',
+   '**Southern blot** : digestion par enzyme de restriction → gel → transfert sur membrane → hybridation avec une sonde marquée → révélation (position et taille du fragment).']}]},
+ {id:'s1_5', title:'Taille, génome, topoisomérases', blocks:[
+  {t:'ul', items:[
+   '1 pb ≈ {{660 Da}} ; 1 base ≈ 330 Da ; 1 acide aminé ≈ {{110 Da}}.',
+   'Génome humain haploïde ≈ {{3,2·10⁹ pb}} et ≈ 25 000 gènes. Le nombre de bases n\'est pas corrélé à la complexité de l\'organisme.',
+   'Topoisomérase I : coupe {{1 brin}}, sans ATP. Topoisomérase II : coupe {{2 brins}}, avec ATP (la gyrase est une topo II bactérienne).']}]},
+ {id:'s1_6', title:'La chromatine', blocks:[
+  {t:'ul', items:[
+   '**Nucléosome** : {{146 pb}} d\'ADN enroulées {{1,65 fois}} autour d\'un octamère d\'histones : tétramère (H3–H4)₂ + 2 dimères H2A–H2B. L\'histone {{H1}} est à l\'extérieur.',
+   'Digestion par la nucléase micrococcale : fragments de 147 pb (digestion totale) ; multiples de 200 pb (digestion partielle).',
+   'Histones : petites protéines basiques (Lys, Arg), très conservées ; extrémités N-terminales modifiables (code histone).',
+   '{{HAT}} : acétylation des lysines → charges + neutralisées → chromatine décompactée (**euchromatine**, active). {{HDAC}} : déacétylation → chromatine compactée (**hétérochromatine**).',
+   'Un gène transcrit est plus {{sensible à la DNase I}} (chromatine accessible).',
+   'Compaction : double hélice 2 nm → fibre de {{10 nm}} (collier de perles) → fibre de {{30 nm}} (6 à 8 nucléosomes par tour) → boucles de 300 nm → chromosome métaphasique.']}]}
+]},
+
+{id:'ch2', short:'Ch.2 ARN', title:'Chapitre 2 · Structure et propriétés des ARN', sections:[
+ {id:'s2_1', title:'Les types d\'ARN', blocks:[
+  {t:'table', head:['ARN','Taille','Part de l\'ARN total','Rôle'], rows:[
+   ['ARNm','100 à 20 000 nt','< 5 %','porte l\'information à traduire ; seul ARN {{codant}}'],
+   ['ARNr','28S ≈ 4000 nt ; 18S ; 5S, 5,8S : 100 à 200 nt','{{70 à 90 %}}','forme les ribosomes avec des protéines'],
+   ['ARNt','≈ 70 à 110 nt','≈ 15 %','fixe l\'acide aminé et lit le codon par l\'anticodon']]},
+  {t:'ul', items:[
+   '**Procaryotes** : 3 ARNr ({{16S}} dans la petite sous-unité ; {{23S}} et 5S dans la grande). **Eucaryotes** : 4 ARNr ({{18S}} ; {{28S}}, 5,8S et 5S).',
+   'ARN non codants : snARN (épissage), snoARN (maturation des ARNr), miARN / siARN (dégradation ou blocage d\'ARNm), ARNase P (5\' des ARNt), télomérase, Xist (inactivation du chromosome X), ARNtm.',
+   'Expression hétérologue d\'un gène humain chez une bactérie : on utilise l\'{{ADNc}} (fabriqué par la transcriptase inverse à partir de l\'ARNm mature), car la bactérie n\'enlève pas les introns.']}]},
+ {id:'s2_2', title:'Composition et structure', blocks:[
+  {t:'ul', items:[
+   'Ribonucléotide = base + {{ribose}} + phosphate. L\'uracile ({{U}}) remplace la thymine.',
+   'L\'ARN est moins stable que l\'ADN à cause du {{OH en 2\'}} du ribose (plus réactif, clivage plus facile).',
+   'Chaîne {{monocaténaire}} ; environ 50 % en hélice de type A par appariements intramoléculaires. Structure la plus fréquente : l\'{{épingle à cheveux}} (tige + boucle).']}]},
+ {id:'s2_3', title:'L\'ARNt', blocks:[
+  {t:'ul', items:[
+   'Structure secondaire en {{feuille de trèfle}} : 4 tiges et 4 boucles ; 74 à 98 nucléotides.',
+   'Tige acceptrice : extrémité 3\' terminée par {{CCA}} ; l\'acide aminé se fixe sur l\'{{adénine}} terminale.',
+   'Boucle D (contient la {{dihydrouridine}}) ; boucle de l\'anticodon (positions {{34-35-36}}) ; boucle TψC (pseudouridine en position 55, ribothymidine en position 54) ; boucle variable.',
+   '{{Inosine}} dans l\'anticodon (désamination de l\'adénosine) : elle peut s\'apparier avec A, C ou U (wobble).',
+   '61 codons sens pour 20 acides aminés ; une quarantaine d\'ARNt seulement.']}]},
+ {id:'s2_4', title:'Méthodes sur les ARN', blocks:[
+  {t:'ul', items:[
+   '**Northern blot** : indique la présence d\'un ARN et sa {{taille}}.',
+   '**Hybridation in situ** : sonde ARN antisens pour voir quelles cellules expriment un messager ; contrôle négatif : sonde {{sens}}.',
+   '**RT-PCR** : transcriptase inverse (ARN → ADNc), puis PCR. Amorce oligo-dT sur la queue poly(A), ou amorces aléatoires pour un ARN sans queue (histones).']}]}
+]},
+
+{id:'ch3', short:'Ch.3 Réplication', title:'Chapitre 3 · Réplication et réparation de l\'ADN', sections:[
+ {id:'s3_1', title:'Meselson et Stahl : réplication semi-conservative', blocks:[
+  {t:'ul', items:[
+   'Bactéries cultivées avec de l\'azote lourd ({{¹⁵N}}), puis transférées sur azote léger (¹⁴N). Ultracentrifugation en gradient de {{chlorure de césium}}.',
+   '**Après 1 génération** : une seule bande, intermédiaire → élimine l\'hypothèse {{conservative}}.',
+   '**Après 2 générations** : une bande intermédiaire et une bande légère, en proportions égales → élimine l\'hypothèse {{dispersive}} : la réplication est {{semi-conservative}}.']}]},
+ {id:'s3_2', title:'Réplication chez les procaryotes (E. coli)', blocks:[
+  {t:'ul', items:[
+   'Une seule origine, {{oriC}} (260 pb, riche en A-T) ; réplication {{bidirectionnelle}}. Génome circulaire de 4,2 Mb.',
+   'oriC contient 5 {{DnaA boxes}} (9 nt) et 3 séquences de 13 pb (DUE, zone d\'ouverture).']},
+  {t:'steps', items:[
+   '{{DnaA}} se fixe sur oriC et dénature l\'ADN.',
+   'L\'hélicase {{DnaB}} (aidée de DnaC) ouvre la double hélice.',
+   'Les protéines {{SSB}} maintiennent l\'ADN simple brin ; la {{gyrase}} (topo II) défait les tensions.',
+   'La primase {{DnaG}} fabrique des amorces ARN (une pour le brin direct, une par fragment d\'Okazaki).',
+   'L\'ADN {{pol III}} synthétise l\'essentiel de l\'ADN.',
+   'L\'ADN {{pol I}} retire l\'amorce ARN (exo 5\'→3\') et comble le trou.',
+   'L\'ADN {{ligase}} lie les fragments d\'Okazaki (liaison phosphodiester).']},
+  {t:'table', head:['','ADN pol I','ADN pol III'], rows:[
+   ['Structure','monomère (103 kDa)','multimère : cœur α, ε, θ ; pince {{β}}'],
+   ['Exonucléase 3\'→5\' (correction)','oui','oui (sous-unité {{ε}})'],
+   ['Exonucléase 5\'→3\'','{{oui}}','non'],
+   ['Processivité / vitesse','distributive ; 16-20 nt/s','très processive ; 200-1000 nt/s'],
+   ['Rôle','finition (retire les amorces)','réplication principale']]},
+  {t:'ul', items:[
+   '**Fragment de Klenow** = ADN pol I sans l\'exonucléase 5\'→3\' (garde polymérase 5\'→3\' et exonucléase 3\'→5\'). Obtenu par protéolyse ménagée.',
+   'Brin **direct** : synthèse continue. Brin **retardé** : synthèse discontinue en fragments d\'Okazaki (≈ {{1000 nt}} chez les procaryotes, ≈ 100 nt chez les eucaryotes). Réplication {{semi-discontinue}}.',
+   'Terminaison : séquences {{Ter}} + protéine {{Tus}} (anti-hélicase). Les deux chromosomes circulaires emboîtés sont séparés par une topo II (décaténation).',
+   'Éviter une réinitiation : l\'ADN est méthylé par {{Dam}} ; l\'ADN néosynthétisé est hémiméthylé, reconnu par {{SeqA}} qui le séquestre.',
+   'Fidélité : choix du bon nucléotide (10⁻⁸ à 10⁻¹⁰), correction d\'épreuve (exo 3\'→5\'), réparation des mésappariements par les protéines {{Mut}} (10⁻¹⁰ à 10⁻¹¹ au final).',
+   'Pol IV et V : polymérases translésionnelles, sans correction ; elles franchissent les lésions.']}]},
+ {id:'s3_3', title:'Réplication chez les eucaryotes', blocks:[
+  {t:'ul', items:[
+   'ADN linéaire, **plusieurs origines** non synchrones (10 000 à 100 000 chez l\'Homme ; ≈ 400 chez la levure). Un réplicon = ADN copié à partir d\'une origine. Vitesse : {{2 kb/min}} (50 kb/min chez les bactéries). Phase S de 5 à 6 h.']},
+  {t:'steps', items:[
+   '**G1 : pré-RC (inactif).** {{ORC}} se fixe sur l\'origine (dépend de l\'ATP).',
+   'ORC recrute {{Cdc6}} et {{Cdt1}}, puis **2 complexes MCM2-7** (hélicase encore inactive).',
+   '**Transition G1/S.** Les kinases {{DDK}} et {{CDK}} phosphorylent MCM.',
+   '{{Cdc45}} et le complexe {{GINS}} sont recrutés : on obtient le complexe **CMG** (Cdc45 + MCM2-7 + GINS) = hélicase de la fourche.',
+   'L\'ADN s\'ouvre, la réplication démarre.']},
+  {t:'ul', items:[
+   'Pas de re-réplication : {{géminine}} (bloque Cdt1), phosphorylation de Cdt1/Cdc6/ORC/MCM (inactivation), {{protéolyse}} (ubiquitine + protéasome).']},
+  {t:'table', head:['Protéine','Rôle'], rows:[
+   ['ADN pol {{α}}','primase + ≈ 20 nt d\'ADN : amorce les deux brins'],
+   ['ADN pol {{ε}}','brin direct (continu)'],
+   ['ADN pol {{δ}}','brin retardé (discontinu)'],
+   ['{{PCNA}}','pince coulissante (équivalent de la pince β) : augmente la processivité'],
+   ['{{RFC}}','charge PCNA sur l\'ADN'],
+   ['{{RPA}}','se fixe sur l\'ADN simple brin (équivalent de SSB)'],
+   ['RNase H1 + {{FEN1}}','éliminent l\'amorce ARN'],
+   ['ADN ligase','soude les fragments']]}]},
+ {id:'s3_4', title:'Télomères et télomérase', blocks:[
+  {t:'ul', items:[
+   'Problème : sur le brin retardé, la dernière amorce ARN est dégradée et aucune polymérase ne peut combler le trou : le chromosome {{raccourcit}} à chaque division.',
+   'Télomères : séquences répétées en tandem, non codantes. Chez l\'Homme : motif {{TTAGGG}}, 1 000 à 1 700 répétitions.',
+   '**Télomérase** = ribonucléoprotéine : {{TERT}} (protéine, activité transcriptase inverse) + {{TERC}} (ARN de 451 nt, contient la matrice {{CCCUAA}}).',
+   'Mécanisme : TERC s\'hybride à l\'extrémité 3\' du brin parental ; TERT l\'allonge ({{5\'→3\'}}) ; translocation ; répétition. Ensuite pol α pose une amorce plus loin et le trou est comblé.',
+   'Active dans les cellules {{germinales}} et les cellules {{cancéreuses}} (immortelles) ; éteinte dans la plupart des cellules somatiques.']}]}
+]},
+
+{id:'ch4', short:'Ch.4 Transcription', title:'Chapitre 4 · Transcription et maturation des ARN', sections:[
+ {id:'s4_1', title:'Généralités et ARN polymérases', blocks:[
+  {t:'ul', items:[
+   'Brin **matrice** (non-sens) : copié par l\'ARN polymérase ; l\'ARN lui est complémentaire. Brin **codant** (sens) : l\'ARN a la même séquence, avec {{U}} au lieu de T.',
+   '{{+1}} = premier nucléotide transcrit. Le promoteur (en amont, numérotation négative) n\'est {{jamais transcrit}}.',
+   'ARN polymérase : substrats = {{NTP}} ; synthèse {{de novo}} (pas d\'amorce) ; sens 5\'→3\' ; l\'extrémité 5\' du transcrit primaire est {{triphosphate}}. Taux d\'erreur 10⁻⁶ (ADN pol : 10⁻⁸).']},
+  {t:'table', head:['','ARN pol I','ARN pol II','ARN pol III'], rows:[
+   ['Gènes','ARNr 18S, 5,8S, 28S (pré-ARN {{45S}})','{{ARNm}}, snARN','ARNt, ARNr {{5S}}, scARN'],
+   ['Lieu','{{nucléole}}','nucléoplasme','nucléoplasme'],
+   ['α-amanitine','insensible','{{très sensible}}','sensible à forte concentration']]},
+  {t:'ul', items:[
+   'La {{TBP}} est le facteur commun aux 3 polymérases (TFIID, SL1, TFIIIB). Aucune polymérase ne reconnaît seule son promoteur.',
+   'ARN pol II : 12 sous-unités (Rpb1 à Rpb12) ; le gène de classe II est un gène codant une protéine (ARNm).']}]},
+ {id:'s4_2', title:'Transcription chez les procaryotes', blocks:[
+  {t:'ul', items:[
+   'Une seule ARN polymérase : **core** α₂ββ\'ω ; **holoenzyme** = core + facteur {{σ}} (reconnaissance du promoteur). σ70 : boîtes {{−35 (TTGACA)}} et {{−10 (TATAAT)}}.',
+   'Initiation : complexe fermé → complexe {{ouvert}} (17-18 nt) → largage du promoteur quand l\'ARN fait ≈ 9 nt (σ part). Initiation abortive possible.',
+   'Terminaison **ρ-indépendante** : épingle à cheveux (riche en GC) suivie d\'une suite de {{U}} → dislocation spontanée. **ρ-dépendante** : protéine {{rho}} (hélicase / ATPase) fixée sur le site {{rut}}.',
+   'Antibiotique : {{rifamycine}} (cible l\'ARN pol bactérienne).']}]},
+ {id:'s4_3', title:'Promoteurs de classe II et complexe de préinitiation', blocks:[
+  {t:'ul', items:[
+   'Promoteur ≈ 200 nt : **CR** (core region, jusqu\'à −30, contient la boîte TATA) et **UPR** (région amont). Séquence {{cis}} = ADN ; facteur {{trans}} = protéine.']},
+  {t:'table', head:['Élément','Position','Protéine qui se fixe'], rows:[
+   ['BRE','amont de la boîte TATA','{{TFIIB}}'],
+   ['Boîte TATA (TATAWAAR)','≈ −30','{{TBP}} (TFIID), dans le petit sillon'],
+   ['Inr','autour du +1','TAF (TFIID) ; {{TFII-I}} en l\'absence de TATA'],
+   ['DPE','+28 à +32','TAF6 et TAF9'],
+   ['Boîte CCAAT','UPR (≈ −75)','CTF, CBF'],
+   ['Boîte GC','UPR','{{Sp1}}']]},
+  {t:'key', x:'**Ordre de fixation (gènes à TATA) :** TFIID (TBP + TAF) → TFIIA → TFIIB (complexe minimum {{DAB}}) → ARN pol II avec TFIIF → TFIIE → TFIIH = complexe CP/A.'},
+  {t:'table', head:['Promoteur','Ce qui se passe'], rows:[
+   ['TATA⁺ / Inr⁻','voie TFIID → TFIIA → TFIIB (DAB)'],
+   ['TATA⁻ / Inr⁺','{{TFII-I}} (p120) reconnaît l\'Inr en premier → TFIID → TFIIB (DIB), complexe CP/I'],
+   ['TATA⁺ / Inr⁺','les deux voies sont possibles'],
+   ['TATA⁻ / Inr⁻','plusieurs sites d\'initiation (20 à 200 pb), îlot {{CpG}} reconnu par Sp1 : plusieurs 5\' UTR de tailles différentes']]},
+  {t:'ul', items:[
+   '**Enhancer** : augmente la transcription, parfois très loin du +1 (boucle d\'ADN). **Silencer** : la diminue.',
+   '**TFIIH** : 10 sous-unités ; {{XPB}} = hélicase (ouvre l\'ADN avec l\'ATP) ; activité {{kinase}} du CTD.']}]},
+ {id:'s4_4', title:'Du complexe fermé à l\'élongation : le CTD', blocks:[
+  {t:'ul', items:[
+   'CTD de Rpb1 : heptapeptide {{Tyr-Ser-Pro-Thr-Ser-Pro-Ser}} répété {{52 fois}} chez l\'Homme.']},
+  {t:'table', head:['Étape','État du CTD','Enzyme'], rows:[
+   ['Fixation au promoteur','non phosphorylé','—'],
+   ['Ouverture, largage du promoteur','phosphorylation de la {{Ser5}}','{{TFIIH}}'],
+   ['Élongation','phosphorylation de la {{Ser2}} (et Ser7)','{{P-TEFb}}'],
+   ['Fin de transcription','déphosphorylation (recyclage de la pol II)','{{FCP1}}']]},
+  {t:'ul', items:[
+   'Le CTD phosphorylé recrute les facteurs d\'élongation, de la coiffe, de l\'épissage et de la polyadénylation.',
+   '**Terminaison** : après le signal AAUAAA et le clivage. Modèle {{allostérique}} : la pol II est déstabilisée et se décroche. Modèle {{torpille}} : une exonucléase 5\'→3\' (Rat1 / Xrn2) dégrade l\'ARN restant, rattrape la pol II et la décroche.']}]},
+ {id:'s4_5', title:'Promoteurs de classe I et III', blocks:[
+  {t:'ul', items:[
+   '**Classe I** : un seul promoteur pour le pré-ARN 45S (clivé en 18S, 5,8S, 28S) ; ≈ 150 pb avec {{UCE}} et {{CE}}. Facteurs : {{UBF}}, puis {{SL1}} (TBP + 3 TAF I), puis ARN pol I.',
+   '**Classe III** : promoteurs {{à l\'intérieur du gène}} (après le +1). Gène d\'ARNt : boîtes {{A et B}} → TFIIIC → TFIIIB (avec TBP) → pol III. Gène d\'ARN 5S : boîte {{C}} → TFIIIA → TFIIIC → TFIIIB → pol III.']}]},
+ {id:'s4_6', title:'Coiffe en 5\'', blocks:[
+  {t:'ul', items:[
+   'Couplée à la transcription, très précoce (≈ {{30 nucléotides}} synthétisés). Recrutée par le CTD phosphorylé (Ser5).',
+   'Rôles : protection contre les RNases, efficacité de la traduction, {{export}} nucléaire.']},
+  {t:'steps', items:[
+   '{{Triphosphatase}} (phosphohydrolase) : enlève le phosphate γ (5\' triphosphate → diphosphate).',
+   '{{Guanylyltransférase}} : ajoute un GMP (substrat GTP) : liaison atypique {{5\'-5\' triphosphate}}.',
+   '{{Méthyltransférase}} (donneur : S-adénosylméthionine) : méthyle la guanine en {{N7}} → {{m7G}}.']}]},
+ {id:'s4_7', title:'Épissage', blocks:[
+  {t:'ul', items:[
+   'Les gènes de classe II sont « en mosaïque » (Roberts et Sharp). {{Exon}} : présent dans l\'ARNm mature ; {{intron}} : éliminé. Un gène commence et finit par un exon.',
+   'Sites de l\'intron : donneur {{GU}} (5\'), point de branchement contenant un {{A}} (≈ 100 nt avant la fin de l\'intron, consensus YNCURAY), accepteur {{AG}} (3\') précédé d\'une zone riche en pyrimidines.',
+   'Spliceosome : snRNP {{U1, U2, U4, U5, U6}}.']},
+  {t:'steps', items:[
+   '**Complexe E** : U1 sur le site GU, SF1 sur le point de branchement, U2AF sur la zone pyrimidique / site 3\'.',
+   '**Pré-spliceosome** : SF1 est remplacé par {{U2}} ; l\'A du point de branchement est exclu de l\'appariement (2\'-OH libre).',
+   '**Complexe A**, puis **complexe B** (arrivée de U4, U5, U6), puis **complexe C** (U1 et U4 partent) : réactions catalytiques.',
+   '**Transestérification 1** : le 2\'-OH de l\'A attaque le phosphate du site 5\' → liaison {{2\'-5\'}}, intron en {{lasso}}, exon 1 avec un 3\'-OH libre.',
+   '**Transestérification 2** : le 3\'-OH de l\'exon 1 attaque le site 3\' : les exons sont joints, l\'intron est libéré en lasso et dégradé.']},
+  {t:'ul', items:[
+   'Site fort = proche du consensus (toujours reconnu) ; site faible = reconnu parfois. Une mutation peut détruire ou créer un site, ou révéler un site {{cryptique}} (ex. β-thalassémie).']}]},
+ {id:'s4_8', title:'Épissage alternatif', blocks:[
+  {t:'ul', items:[
+   'Plusieurs ARNm à partir d\'un même pré-ARNm : concerne plus de {{90 %}} des gènes humains.']},
+  {t:'table', head:['Mode (gène de 3 exons)','Résultat'], rows:[
+   ['Exon sauté','exons 1-3'],
+   ['Exon étendu','site 5\' (ou 3\') utilisé à l\'intérieur de l\'intron : exon plus long'],
+   ['Intron retenu','l\'intron est conservé et devient un exon'],
+   ['Exons alternatifs','exons 1-2 ou exons 1-3 (mutuellement exclusifs)'],
+   ['Site cryptique','site dans un exon, utilisé quand le site normal est muté']]},
+  {t:'ul', items:[
+   'Exemple : gène **calcitonine / CGRP**. Thyroïde (cellules C) : exons 1-2-3-4 → {{calcitonine}} (32 aa). Neurones : exons 1-2-3-5 → {{CGRP}} (37 aa).']}]},
+ {id:'s4_9', title:'Polyadénylation', blocks:[
+  {t:'ul', items:[
+   'Signaux : {{AAUAAA}} (hexanucléotide) ; site de clivage {{CA}} situé 10 à 35 nt après ; zone riche en {{G/U}} 20 à 50 nt après.',
+   '{{CPSF}} se fixe sur AAUAAA ; {{CstF}} sur la zone G/U ; CFI et CFII coupent ; la {{PAP}} (poly(A) polymérase) ajoute les A (consomme de l\'ATP) ; {{PAB}} se fixe sur la queue (≈ tous les 10 nt).',
+   'Rôles : export, stabilité de l\'ARNm, régulation de la traduction. Les ARNm des {{histones}} n\'ont pas de queue poly(A).',
+   'Polyadénylation alternative : UTR-APA (3\' UTR plus court, échappe aux miARN) ; CR-APA (site dans la région codante : deux protéines différentes).']}]},
+ {id:'s4_10', title:'Édition de l\'ARN', blocks:[
+  {t:'ul', items:[
+   'Modification de la séquence après la transcription (phénomène rare). Mécanismes : désamination d\'une base ; insertion / délétion d\'uridines.',
+   '**ApoB** : dans l\'intestin, désamination C → U par {{APOBEC1}} : codon CAA → UAA (stop) → ApoB48 (2153 aa) au lieu d\'ApoB100 (4563 aa, foie).',
+   '**GluR2** : désamination A → I par {{ADAR}} : codon CAG (Gln) → CIG lu comme {{arginine}}.',
+   'Insertion / délétion de U : trypanosomes, guidée par un {{ARN guide}} (ARNg).']}]},
+ {id:'s4_11', title:'Bilan : du gène à l\'ARNm mature', blocks:[
+  {t:'steps', items:[
+   '**Transcription** par l\'ARN pol II : TFIID, TFIIA, TFIIB, pol II + TFIIF, TFIIE, TFIIH ; ouverture de l\'ADN ; CTD phosphorylé.',
+   '**Coiffe** en 5\' (≈ 30 nt) pendant la transcription.',
+   '**Épissage** par le spliceosome.',
+   '**Polyadénylation** en 3\' (AAUAAA, CPSF, CstF, PAP).',
+   '**Édition** (rare).',
+   '**Export** vers le cytoplasme : ARNm mature = coiffe + exons + queue poly(A).']},
+  {t:'table', head:['','Procaryotes','Eucaryotes'], rows:[
+   ['ARN polymérases','1 (core + σ)','3 (I, II, III) + facteurs généraux'],
+   ['Transcription / traduction','simultanées','séparées (noyau puis cytoplasme)'],
+   ['5\' de l\'ARN','triphosphate','{{coiffe}} m7G'],
+   ['Maturation de l\'ARNm','aucune ou presque','coiffe, épissage, poly(A), édition']]}]}
+]},
+
+{id:'ch5', short:'Ch.5 Traduction', title:'Chapitre 5 · La synthèse des protéines', sections:[
+ {id:'s5_1', title:'Le code génétique', blocks:[
+  {t:'ul', items:[
+   '4 bases, groupes de 3 : 64 codons = {{61}} codons sens + {{3}} codons stop ({{UAA, UAG, UGA}}), lus par des protéines (facteurs de libération), pas par des ARNt.',
+   'Code {{dégénéré}} : seuls {{AUG}} (Met) et {{UGG}} (Trp) n\'ont qu\'un codon. Code presque {{universel}} ; non chevauchant.',
+   'Exceptions mitochondriales (mammifères) : UGA = Trp ; AGA, AGG = stop ; AUA = Met.']}]},
+ {id:'s5_2', title:'ARNt, wobble et aminoacyl-ARNt synthétases', blocks:[
+  {t:'ul', items:[
+   'Les 2 premières bases du codon s\'apparient strictement avec les 2 dernières de l\'anticodon. La 3e base du codon s\'apparie avec la **1re base de l\'anticodon** (5\'), la base {{wobble}}.']},
+  {t:'table', head:['1re base de l\'anticodon','Lit'], rows:[
+   ['A','U'],['C','G'],['U','A ou G'],['G','C ou U'],['{{I}} (inosine)','A, U ou C']]},
+  {t:'ul', items:[
+   'Minimum théorique : {{31}} ARNt pour les 61 codons sens. Exemple : anticodon 5\'-GAA-3\' (Phe) lit UUC et UUU.',
+   '**Aminoacyl-ARNt synthétase** : 20 enzymes, **double spécificité** (bon acide aminé et bon ARNt). Réaction en 2 temps : acide aminé + ATP → {{aminoacyl-AMP}} + PPi ; transfert sur l\'adénine 3\' de l\'ARNt → aminoacyl-ARNt + AMP. Coût : {{1 ATP}} par charge.']}]},
+ {id:'s5_3', title:'Les ribosomes', blocks:[
+  {t:'table', head:['','Procaryotes','Eucaryotes'], rows:[
+   ['Ribosome','{{70S}}','{{80S}}'],
+   ['Petite sous-unité','30S (ARNr 16S)','40S (ARNr 18S)'],
+   ['Grande sous-unité','50S (ARNr 23S + 5S)','60S (ARNr 28S + 5,8S + 5S)'],
+   ['Peptidyl transférase','ARNr 23S','ARNr 28S']]},
+  {t:'ul', items:[
+   'Trois sites : {{A}} (aminoacyl-ARNt entrant), {{P}} (peptidyl-ARNt), {{E}} (sortie). La chaîne s\'allonge de l\'extrémité N-terminale vers C-terminale ; l\'ARNm est lu de 5\' vers 3\'.',
+   'L\'initiation est l\'étape la plus lente ; l\'élongation la plus rapide.']}]},
+ {id:'s5_4', title:'Traduction chez les procaryotes', blocks:[
+  {t:'ul', items:[
+   'ARNm souvent {{polycistronique}} (chaque cadre a son Shine-Dalgarno et son AUG). Séquence **Shine-Dalgarno** (AGGAGG), en amont de l\'AUG, s\'apparie avec l\'extrémité 3\' de l\'ARNr {{16S}}.',
+   'Premier acide aminé : {{formylméthionine}} (ARNt initiateur, anticodon CAU).']},
+  {t:'steps', items:[
+   '**Initiation.** {{IF3}} empêche la 50S de s\'associer trop tôt ; {{IF1}} bloque le site A ; {{IF2}}-GTP amène le fMet-ARNt dans le site P. Puis la 50S arrive (hydrolyse du GTP d\'IF2) : ribosome 70S.',
+   '**Élongation (cycle en 3 temps).** (1) aminoacyl-ARNt amené dans le site A par {{EF-Tu}}-GTP ; {{EF-Ts}} régénère EF-Tu. (2) liaison peptidique par la peptidyl transférase (ARNr 23S). (3) translocation par {{EF-G}}-GTP.',
+   '**Terminaison.** Un codon stop arrive dans le site A : {{RF1}} (UAA, UAG) ou {{RF2}} (UAA, UGA), avec le motif GGQ ; RF3 (GTPase) ; le polypeptide est libéré ; {{RRF}} + EF-G dissocient le ribosome.']},
+  {t:'key', x:'Énergie : 1 ATP pour charger un ARNt ; 1 GTP à l\'initiation ; **2 GTP par cycle d\'élongation** (EF-Tu et EF-G) ; 1 GTP à la terminaison.'}]},
+ {id:'s5_5', title:'Traduction chez les eucaryotes', blocks:[
+  {t:'ul', items:[
+   'ARNm {{monocistronique}} avec coiffe et queue poly(A). Première méthionine non formylée. Pas de Shine-Dalgarno : coiffe + séquence de {{Kozak}} (GCC(A/G)CCAUGG ; purine en −3 et G en +4).']},
+  {t:'steps', items:[
+   '**Complexe 43S** : l\'ARNt initiateur Met se fixe sur {{eIF2}}-GTP (complexe ternaire), qui se fixe sur la 40S avec eIF3 et eIF5. (Sans ARNm.)',
+   '**Complexe 48S** : {{eIF4}} = eIF4E (fixe la coiffe) + eIF4G (adaptateur, lie eIF3 et PABP) + eIF4A (hélicase). La queue poly(A) (PABP) rapproche les deux extrémités : ARNm circulaire.',
+   '**Balayage** de 5\' vers 3\' (ATP) jusqu\'à l\'AUG dans un bon contexte. {{eIF5}} déclenche l\'hydrolyse du GTP d\'eIF2.',
+   'La sous-unité {{60S}} s\'associe : complexe **80S**. eIF2-GDP est recyclé par {{eIF2B}}.',
+   '**Élongation** : eEF1α (≈ EF-Tu), eEF1βγ (≈ EF-Ts), eEF2 (≈ EF-G). **Terminaison** : {{eRF1}} reconnaît les 3 stops ; eRF3 (GTPase).']},
+  {t:'ul', items:[
+   '**IRES** : site d\'entrée interne du ribosome (virus). Poliovirus : la protéase 2A coupe {{eIF4G}} → traduction coiffe-dépendante bloquée, traduction de l\'ARN viral possible.']}]},
+ {id:'s5_6', title:'Cas particuliers', blocks:[
+  {t:'ul', items:[
+   '**Sélénocystéine** (21e acide aminé, codon {{UGA}}) : fabriquée sur son ARNt (anticodon UCA) à partir de la sérine. Eucaryotes : sérine → phosphosérine ({{PSTK}}) → sélénocystéine ({{SecS}}, avec le sélénophosphate fait par SPS2). Procaryotes : une seule étape ({{SelA}}).',
+   'Incorporation : séquence {{SECIS}}. Eucaryotes : dans le {{3\' UTR}} ; protéines {{SBP2}} et {{EFsec}}. Procaryotes : juste après l\'UGA, dans la région codante ; protéine {{SelB}} seule.',
+   '**ARNtm** (230 à 400 nt) : à la fois ARNt (chargé d\'alanine) et ARNm. Rôle : libérer un ribosome bloqué sur un ARNm sans codon stop ({{trans-traduction}}). Avec SmpB et EF-Tu ; le peptide tronqué reçoit une courte séquence qui le fait dégrader.',
+   '**Insuline** : préproinsuline → retrait du peptide signal (réticulum) → proinsuline → retrait du peptide C → insuline mature : chaîne A (21 aa) + chaîne B (30 aa) reliées par des ponts disulfure. Fabriquée dans la {{levure}} (pas la bactérie : pas de ponts disulfure).']}]}
+]},
+
+{id:'td', short:'TD · Méthodes', title:'TD et calculs · les méthodes qui reviennent à chaque examen', sections:[
+ {id:'s6_1', title:'Calculs sur le gène et l\'ARNm', blocks:[
+  {t:'ul', items:[
+   'Taille d\'un exon = fin − début + {{1}}. ARNm mature = {{somme des exons}}.',
+   'Position sur l\'ARNm = position sur le gène − {{introns situés avant}}.',
+   '5\' UTR = position de l\'AUG − {{1}}.',
+   'ORF (avec le stop) = 1er nucléotide du stop − position de l\'AUG + {{3}}.',
+   'Acides aminés = ORF ÷ 3 − {{1}} (on retire le stop). Masse ≈ aa × {{110 Da}}.',
+   '3\' UTR = taille de l\'ARNm − dernier nucléotide du stop.']},
+  {t:'key', x:'**Exercice du cours.** Gène de 5000 pb, exons 300 / 1200 / 500 / 600, 3 introns identiques, AUG à +1300, stop TGA à +4802. Introns = (5000 − 2600) ÷ 3 = {{800 pb}} ; ARNm = {{2600 nt}} ; AUG sur l\'ARNm = 1300 − 800 = {{500}} ; stop = 4802 − 3×800 = {{2402}} ; ORF = 2404 − 500 + 1 = {{1905}} ; aa = 1905 ÷ 3 − 1 = {{634}} ; 5\' UTR = 499 ; 3\' UTR = 196.'},
+  {t:'key', x:'**Sujet 2025 (gène APR).** Exon 1 = 159 − 50 = {{109 nt}}. Deux ATG dans l\'exon 1 (nt 34 et 80). Test : stop à 755 + 330 = 1085. 1085 − 80 = 1005 = 3 × 335 (multiple de 3) ; 1085 − 34 = 1051 (pas multiple de 3). Bon ATG = nt {{80}} ; APR-T = {{335 aa}} (36,85 kDa) ; APR-S (sans exon 6 de 63 nt) = {{314 aa}} (34,54 kDa).'}]},
+ {id:'s6_2', title:'Extension d\'amorce et séquençage', blocks:[
+  {t:'steps', items:[
+   'L\'amorce est donnée en antisens : écris son {{complément inverse}} (d\'abord les compléments, puis lecture à l\'envers) et cherche-le dans la séquence sens.',
+   'Enzyme de l\'extension d\'amorce sur de l\'ARN : la {{transcriptase inverse}}.',
+   'Le gel de séquençage se lit de {{bas en haut}} (5\' vers 3\') : on lit le brin {{néosynthétisé}} (antisens). Le brin sens s\'obtient par le complément inverse.',
+   'Le produit d\'extension s\'arrête au début de l\'ARNm : sa bande est alignée avec une bande du gel. Le nucléotide complémentaire sur le brin sens est le {{+1}}.',
+   'Les bandes plus petites que cet alignement = partie transcrite ; les bandes plus grandes = le {{promoteur}}.']}]},
+ {id:'s6_3', title:'Lire un gel de PCR / RT-PCR', blocks:[
+  {t:'ul', items:[
+   'Taille d\'une bande = somme des {{exons}} situés entre les deux amorces (plus les introns si l\'amplification se fait sur l\'ADN).',
+   'Différence de taille entre deux bandes = taille de l\'{{exon}} présent dans l\'une et absent dans l\'autre. Exemple (53BP2) : 421 − 289 = {{132 pb}} = exon 3.',
+   'Une seule bande : une amorce est dans l\'exon variable, donc seul l\'ARNm qui contient cet exon est amplifié.',
+   'Une mutation d\'un site donneur (GU) ou accepteur (AG) change l\'épissage : exon sauté, intron retenu ou site cryptique.',
+   'Plusieurs protéines pour un gène : épissage alternatif, codons d\'initiation différents, promoteurs alternatifs, polyadénylation alternative.']}]},
+ {id:'s6_4', title:'Cartes de restriction', blocks:[
+  {t:'ul', items:[
+   '**Contrôle** : pour une même molécule, la somme des fragments est la {{même}} dans toutes les digestions (ex. 1453 pb pour APR-T ; 1390 pb pour APR-S).',
+   'n fragments = n − 1 sites (molécule linéaire). Compare la double digestion avec les digestions simples : le fragment qui disparaît contient le site de l\'autre enzyme.',
+   'Place les sites avec des distances cumulées depuis l\'extrémité 5\', dessine à la règle avec l\'échelle, et vérifie que chaque ligne retombe sur la taille totale.']}]},
+ {id:'s6_5', title:'Rédaction à l\'examen', blocks:[
+  {t:'ul', items:[
+   'Toutes les réponses doivent être {{expliquées}} par un commentaire et/ou un schéma.',
+   'Écris d\'abord une phrase de réponse, puis la justification avec les chiffres.',
+   'La qualité de la rédaction, de la présentation et de l\'orthographe est notée (2024 et 2025).',
+   'Aucun document n\'est autorisé ; calculatrice de type collège autorisée.']}]}
+]}
+];
+
+// Flashcards : c = chapitre, q = recto, a = verso
+const CARDS = [
+// ---- Ch.1
+{c:'ch1',q:'Que dit le dogme central de la biologie ?',a:'L\'information va de l\'ADN à l\'ARN (transcription) puis aux protéines (traduction). L\'ADN se réplique.'},
+{c:'ch1',q:'Quelle est l\'exception au dogme central citée dans le cours ?',a:'Certains virus (VIH) ont une information génétique sous forme d\'ARN ; la transcriptase inverse fabrique de l\'ADN à partir de l\'ARN.'},
+{c:'ch1',q:'Que montre l\'expérience d\'Avery, MacLeod et McCarty (1944) ?',a:'Le principe transformant des bactéries (R devenant S) est l\'ADN : la transformation n\'a pas lieu si l\'ADN de l\'extrait est détruit.'},
+{c:'ch1',q:'Que montre l\'expérience de Hershey et Chase (1952) ?',a:'Phage T2 : le S35 (protéines) reste dans le surnageant, le P32 (ADN) est dans le culot (bactéries). C\'est l\'ADN qui entre dans la bactérie.'},
+{c:'ch1',q:'Quels sont les quatre éléments dont disposaient Watson et Crick ?',a:'La composition chimique de l\'ADN, la diffraction des rayons X (Franklin et Wilkins), les règles de Chargaff (A = T, C = G) et la microscopie électronique (diamètre 20 Å).'},
+{c:'ch1',q:'De quoi est fait un nucléotide d\'ADN ?',a:'Une base azotée, un désoxyribose (pas de OH en 2\') et un à trois phosphates.'},
+{c:'ch1',q:'Citer les trois types de liaisons de l\'ADN.',a:'Phosphodiester (3\'-OH d\'un nucléotide et 5\'-phosphate du suivant), N-glycosidique (base–sucre), hydrogène (entre les bases des deux brins).'},
+{c:'ch1',q:'Combien de liaisons hydrogène pour A–T et pour G–C ?',a:'A–T : 2 liaisons. G–C : 3 liaisons.'},
+{c:'ch1',q:'Caractéristiques de l\'ADN de forme B ?',a:'Pas à droite, diamètre 20 Å (2 nm), 10 pb par tour, pas de 34 Å (3,4 nm), 3,4 Å (0,34 nm) entre bases, grand et petit sillon.'},
+{c:'ch1',q:'En quoi les formes A et Z diffèrent-elles de la forme B ?',a:'A : déshydratée, 11 à 12 pb par tour, pas à droite. Z : 12 pb par tour, pas à gauche, squelette en zigzag, ADN méthylé.'},
+{c:'ch1',q:'Qu\'est-ce que l\'effet hyperchrome ?',a:'L\'absorbance à 260 nm d\'un ADN simple brin est plus grande que celle d\'un ADN double brin (les bases sont devenues accessibles).'},
+{c:'ch1',q:'De quoi dépend la Tm de l\'ADN ?',a:'Du pourcentage de GC : plus il y en a, plus la Tm est élevée (3 liaisons hydrogène par paire G–C).'},
+{c:'ch1',q:'Stringence forte : quelles conditions ?',a:'Température élevée et concentration en NaCl faible : elle favorise la dénaturation.'},
+{c:'ch1',q:'Différence entre topoisomérase I et II ?',a:'Topo I : coupe un seul brin, sans ATP. Topo II : coupe les deux brins, avec ATP.'},
+{c:'ch1',q:'Composition d\'un nucléosome ?',a:'146 pb d\'ADN enroulées 1,65 fois autour d\'un octamère d\'histones : (H3–H4)₂ + 2 dimères H2A–H2B. H1 est à l\'extérieur.'},
+{c:'ch1',q:'Rôle de HAT et de HDAC ?',a:'HAT acétyle les lysines des histones : chromatine décompactée (euchromatine, active). HDAC retire les acétyles : chromatine compactée (hétérochromatine).'},
+{c:'ch1',q:'Quels sont les niveaux de compaction de l\'ADN ?',a:'Double hélice 2 nm → fibre de 10 nm (nucléosomes) → fibre de 30 nm → boucles de 300 nm → chromosome métaphasique.'},
+// ---- Ch.2
+{c:'ch2',q:'Quels sont les trois types d\'ARN présents dans toutes les cellules ?',a:'ARNm (messager, codant), ARNt (transfert), ARNr (ribosomique). Les ARNr représentent 70 à 90 % des ARN totaux.'},
+{c:'ch2',q:'ARNr des procaryotes et des eucaryotes ?',a:'Procaryotes : 16S (petite sous-unité), 23S et 5S (grande). Eucaryotes : 18S (petite), 28S, 5,8S et 5S (grande).'},
+{c:'ch2',q:'Pourquoi l\'ARN est-il moins stable que l\'ADN ?',a:'À cause du OH en 2\' du ribose, plus réactif.'},
+{c:'ch2',q:'Quelle structure secondaire de l\'ARN est la plus fréquente ?',a:'L\'épingle à cheveux : une tige (bases appariées) fermée par une boucle.'},
+{c:'ch2',q:'Décrire la structure de l\'ARNt.',a:'Feuille de trèfle : 4 tiges et 4 boucles (accepteur, D, anticodon, TψC) plus une boucle variable. 3\' terminé par CCA ; anticodon en positions 34-35-36.'},
+{c:'ch2',q:'Où se fixe l\'acide aminé sur l\'ARNt ?',a:'Sur l\'adénine de l\'extrémité 3\' (séquence CCA) de la tige acceptrice.'},
+{c:'ch2',q:'Bases modifiées de l\'ARNt : où sont-elles ?',a:'Dihydrouridine dans la boucle D ; ribothymidine (position 54) et pseudouridine (position 55) dans la boucle TψC ; inosine dans l\'anticodon.'},
+{c:'ch2',q:'Pourquoi utilise-t-on l\'ADNc pour exprimer un gène humain dans une bactérie ?',a:'La bactérie n\'enlève pas les introns. L\'ADNc, copié par la transcriptase inverse à partir de l\'ARNm mature, n\'a pas d\'introns.'},
+{c:'ch2',q:'À quoi sert un northern blot ?',a:'À détecter un ARN et à connaître sa taille.'},
+// ---- Ch.3
+{c:'ch3',q:'Expérience de Meselson et Stahl : résultats et conclusion ?',a:'Génération 1 : une bande intermédiaire (élimine conservative). Génération 2 : bande intermédiaire + bande légère (élimine dispersive). Réplication semi-conservative.'},
+{c:'ch3',q:'Qu\'est-ce que oriC chez E. coli ?',a:'L\'origine de réplication (260 pb, riche en A-T) : 5 boîtes DnaA de 9 nt et 3 séquences de 13 pb (DUE).'},
+{c:'ch3',q:'Rôles de DnaA, DnaB, SSB, gyrase, DnaG ?',a:'DnaA : ouvre oriC. DnaB : hélicase. SSB : protège l\'ADN simple brin. Gyrase : défait les tensions. DnaG : primase (amorces ARN).'},
+{c:'ch3',q:'Pourquoi la réplication est-elle dite semi-discontinue ?',a:'Brin direct synthétisé en continu, brin retardé en fragments d\'Okazaki (environ 1000 nt chez les procaryotes).'},
+{c:'ch3',q:'Trois activités de l\'ADN pol I ?',a:'Polymérase 5\'→3\', exonucléase 3\'→5\' (correction d\'épreuve), exonucléase 5\'→3\' (élimination des amorces).'},
+{c:'ch3',q:'Qu\'est-ce que le fragment de Klenow ?',a:'L\'ADN pol I sans l\'exonucléase 5\'→3\' : il garde la polymérase 5\'→3\' et l\'exonucléase 3\'→5\' (obtenu par protéolyse ménagée).'},
+{c:'ch3',q:'Comparer ADN pol I et ADN pol III.',a:'Pol I : monomère, distributive, 16-20 nt/s, retire les amorces. Pol III : multimère (cœur α ε θ, pince β), très processive, 200-1000 nt/s, réplication principale.'},
+{c:'ch3',q:'Cycle sur le brin retardé ?',a:'Amorce ARN (primase) → fragment d\'Okazaki (pol III) → la pol I enlève l\'amorce et comble le trou → ligase.'},
+{c:'ch3',q:'Comment la réplication se termine-t-elle chez E. coli ?',a:'Les fourches rencontrent les séquences Ter ; la protéine Tus (anti-hélicase) bloque DnaB. Les chromosomes emboîtés sont séparés par une topo II.'},
+{c:'ch3',q:'Comment empêche-t-on une réinitiation chez E. coli ?',a:'Dam méthyle l\'ADN ; l\'ADN néosynthétisé est hémiméthylé et SeqA s\'y fixe et le séquestre, jusqu\'à la méthylation complète.'},
+{c:'ch3',q:'Mécanismes qui assurent la fidélité de la réplication ?',a:'Choix du bon nucléotide par la polymérase, correction d\'épreuve (exo 3\'→5\'), réparation des mésappariements (protéines Mut).'},
+{c:'ch3',q:'Pol IV et V d\'E. coli ?',a:'Polymérases translésionnelles : elles franchissent les lésions que pol III ne peut pas passer, mais sans correction (erreurs possibles).'},
+{c:'ch3',q:'Différences principales procaryotes / eucaryotes pour la réplication ?',a:'Eucaryotes : ADN linéaire, plusieurs origines non synchrones, fragments d\'Okazaki d\'environ 100 nt, 2 kb/min, régulation par le cycle cellulaire.'},
+{c:'ch3',q:'Mise en place du pré-RC (en G1) ?',a:'ORC se fixe sur l\'origine (ATP), recrute Cdc6 et Cdt1, puis deux complexes MCM2-7 (hélicase inactive).'},
+{c:'ch3',q:'Comment le pré-RC est-il activé ?',a:'En transition G1/S, DDK et CDK phosphorylent MCM ; Cdc45 et GINS sont recrutés : complexe CMG (hélicase active). L\'ADN s\'ouvre.'},
+{c:'ch3',q:'Qu\'est-ce que le complexe CMG ?',a:'Cdc45 + MCM2-7 + GINS : l\'hélicase de la fourche eucaryote.'},
+{c:'ch3',q:'Comment évite-t-on la re-réplication ?',a:'Géminine (bloque Cdt1), phosphorylation qui inactive Cdt1/Cdc6/ORC/MCM, et protéolyse (ubiquitine, protéasome).'},
+{c:'ch3',q:'Rôle des ADN pol α, δ et ε eucaryotes ?',a:'α : primase + environ 20 nt d\'ADN (amorce). ε : brin direct. δ : brin retardé.'},
+{c:'ch3',q:'Rôle de PCNA, RFC et RPA ?',a:'PCNA : pince coulissante (processivité). RFC : charge PCNA. RPA : fixe l\'ADN simple brin (équivalent de SSB).'},
+{c:'ch3',q:'Pourquoi les chromosomes raccourcissent-ils à chaque division ?',a:'Sur le brin retardé, la dernière amorce ARN est dégradée et la polymérase ne peut pas combler le trou (elle a besoin d\'une amorce) : l\'extrémité 5\' perd un fragment.'},
+{c:'ch3',q:'Structure et fonctionnement de la télomérase ?',a:'Ribonucléoprotéine : TERT (transcriptase inverse) + TERC (ARN de 451 nt, matrice CCCUAA). Elle allonge l\'extrémité 3\' du brin parental par le motif TTAGGG, puis se déplace (translocation).'},
+{c:'ch3',q:'Quel est le motif des télomères humains et dans quelles cellules la télomérase est-elle active ?',a:'TTAGGG répété 1000 à 1700 fois. Active dans les cellules germinales et cancéreuses ; éteinte dans la plupart des cellules somatiques.'},
+// ---- Ch.4
+{c:'ch4',q:'Brin matrice et brin codant : définition ?',a:'Le brin matrice est copié par l\'ARN polymérase ; l\'ARN est complémentaire. Le brin codant a la même séquence que l\'ARN (U à la place de T).'},
+{c:'ch4',q:'Qu\'est-ce que le +1 ? Le promoteur est-il transcrit ?',a:'+1 : premier nucléotide transcrit. Le promoteur, en amont, n\'est jamais transcrit.'},
+{c:'ch4',q:'Différences ARN polymérase / ADN polymérase ?',a:'ARN pol : substrats NTP, pas d\'amorce (de novo), erreurs 10⁻⁶. ADN pol : dNTP, amorce nécessaire, erreurs 10⁻⁸. Toutes deux synthétisent de 5\' vers 3\'.'},
+{c:'ch4',q:'Composition de l\'ARN pol d\'E. coli ?',a:'Core α₂ββ\'ω (élongation) ; holoenzyme = core + facteur σ (initiation).'},
+{c:'ch4',q:'Étapes de l\'initiation de la transcription chez les procaryotes ?',a:'Recherche du promoteur → complexe fermé → complexe ouvert (17-18 nt) → largage du promoteur (ARN d\'environ 9 nt, σ part).'},
+{c:'ch4',q:'Les deux types de terminaison chez les procaryotes ?',a:'ρ-indépendante : épingle riche en GC suivie de U, dislocation spontanée. ρ-dépendante : protéine rho (hélicase/ATPase) fixée sur le site rut.'},
+{c:'ch4',q:'Quels gènes transcrit chaque ARN polymérase eucaryote ?',a:'Pol I : ARNr 45S (18S, 5,8S, 28S), nucléole. Pol II : ARNm et snARN. Pol III : ARNt, ARNr 5S, scARN.'},
+{c:'ch4',q:'Sensibilité à l\'α-amanitine ?',a:'Pol I : insensible. Pol II : très sensible. Pol III : sensible à forte concentration.'},
+{c:'ch4',q:'Quel facteur est commun aux trois polymérases eucaryotes ?',a:'La TBP (dans TFIID, SL1 et TFIIIB).'},
+{c:'ch4',q:'Éléments du promoteur de cœur de classe II et leurs protéines ?',a:'BRE (TFIIB), boîte TATA (TBP), Inr (TAF, TFII-I), DPE (TAF6, TAF9). Dans l\'UPR : CCAAT (CTF, CBF), boîte GC (Sp1).'},
+{c:'ch4',q:'Ordre de fixation des facteurs sur un promoteur à boîte TATA ?',a:'TFIID (TBP + TAF) → TFIIA → TFIIB (DAB) → pol II + TFIIF → TFIIE → TFIIH.'},
+{c:'ch4',q:'Et pour un promoteur sans TATA mais avec Inr ?',a:'TFII-I (p120) reconnaît l\'Inr, puis TFIID, puis TFIIB (complexe DIB), puis pol II + TFIIF, TFIIE, TFIIH.'},
+{c:'ch4',q:'Promoteur sans TATA ni Inr ?',a:'Îlot CpG reconnu par Sp1 ; plusieurs sites d\'initiation sur 20 à 200 pb : plusieurs ARNm avec des 5\' UTR de tailles différentes.'},
+{c:'ch4',q:'Rôles de TFIIH ?',a:'Hélicase XPB (ouvre l\'ADN avec l\'ATP) et kinase qui phosphoryle la Ser5 du CTD.'},
+{c:'ch4',q:'Qu\'est-ce que le CTD de l\'ARN pol II ?',a:'Domaine C-terminal de Rpb1 : heptapeptide Tyr-Ser-Pro-Thr-Ser-Pro-Ser répété 52 fois chez l\'Homme.'},
+{c:'ch4',q:'Phosphorylation du CTD : qui, quand ?',a:'Ser5 par TFIIH (ouverture, départ). Ser2 par P-TEFb (élongation). Déphosphorylation par FCP1 en fin de transcription.'},
+{c:'ch4',q:'Modèles de terminaison de la pol II ?',a:'Allostérique : la pol II, déstabilisée après le clivage, se décroche. Torpille : l\'exonucléase Rat1/Xrn2 dégrade l\'ARN restant, rattrape la pol II et la décroche.'},
+{c:'ch4',q:'Étapes de la coiffe en 5\' ?',a:'Triphosphatase (enlève le phosphate γ) → guanylyltransférase (GMP, liaison 5\'-5\' triphosphate) → méthyltransférase (SAM) : m7G.'},
+{c:'ch4',q:'Quand la coiffe est-elle ajoutée et à quoi sert-elle ?',a:'Quand environ 30 nt sont synthétisés. Protège contre les RNases, favorise la traduction et l\'export.'},
+{c:'ch4',q:'Sites d\'un intron ?',a:'Donneur GU (5\'), point de branchement avec un A, accepteur AG (3\') précédé d\'une zone riche en pyrimidines.'},
+{c:'ch4',q:'Composition du spliceosome ?',a:'snRNP U1, U2, U4, U5, U6 (snARN + protéines) et une centaine de protéines associées.'},
+{c:'ch4',q:'Assemblage du spliceosome (étapes) ?',a:'Complexe E (U1, SF1, U2AF) → pré-spliceosome (U2 remplace SF1) → complexe A → complexe B (U4, U5, U6) → complexe C (U1 et U4 partent).'},
+{c:'ch4',q:'Les deux réactions de transestérification ?',a:'1 : le 2\'-OH de l\'A attaque le site 5\' : lasso (liaison 2\'-5\'), exon 1 avec 3\'-OH libre. 2 : le 3\'-OH de l\'exon 1 attaque le site 3\' : exons joints, intron libéré.'},
+{c:'ch4',q:'Les modes d\'épissage alternatif ?',a:'Exon sauté, exon étendu, intron retenu, exons alternatifs (mutuellement exclusifs), et utilisation d\'un site cryptique.'},
+{c:'ch4',q:'Exemple d\'épissage alternatif tissu-spécifique ?',a:'Calcitonine (thyroïde, exons 1-2-3-4) et CGRP (neurones, exons 1-2-3-5) à partir du même gène.'},
+{c:'ch4',q:'Signaux de la polyadénylation ?',a:'AAUAAA, site de clivage CA (10 à 35 nt après), zone riche en G/U (20 à 50 nt après).'},
+{c:'ch4',q:'Protéines de la polyadénylation et leur rôle ?',a:'CPSF (fixe AAUAAA), CstF (zone G/U), CFI et CFII (clivage), PAP (ajoute les A), PAB (se fixe sur la queue).'},
+{c:'ch4',q:'Quels ARNm n\'ont pas de queue poly(A) ?',a:'Les ARNm des histones (ils sont seulement clivés).'},
+{c:'ch4',q:'Polyadénylation alternative : UTR-APA et CR-APA ?',a:'UTR-APA : deux sites dans le 3\' UTR, même protéine mais 3\' UTR plus court (échappe aux miARN). CR-APA : site dans la région codante : deux protéines.'},
+{c:'ch4',q:'Exemples d\'édition de l\'ARN ?',a:'ApoB : C→U (APOBEC1), CAA→UAA (stop), ApoB48. GluR2 : A→I (ADAR), CAG→CIG (Arg). Trypanosomes : insertion/délétion de U avec un ARN guide.'},
+{c:'ch4',q:'Promoteur de classe I : facteurs ?',a:'UBF (sur l\'UCE et le CE), puis SL1 (TBP + 3 TAF I), puis ARN pol I. Un seul promoteur pour le pré-ARNr 45S.'},
+{c:'ch4',q:'Promoteur de classe III : particularité ?',a:'Il est à l\'intérieur du gène. ARNt : boîtes A et B → TFIIIC → TFIIIB. ARN 5S : boîte C → TFIIIA → TFIIIC → TFIIIB.'},
+{c:'ch4',q:'Les étapes pour passer du gène à l\'ARNm mature ?',a:'Transcription (pol II + facteurs), coiffe, épissage, polyadénylation, (édition), export vers le cytoplasme.'},
+{c:'ch4',q:'Comparer transcription procaryotes / eucaryotes (3 points).',a:'1 pol (σ) contre 3 pol + facteurs généraux ; couplée à la traduction contre séparée (noyau/cytoplasme) ; 5\' triphosphate et pas de maturation contre coiffe, épissage et poly(A).'},
+// ---- Ch.5
+{c:'ch5',q:'Caractéristiques du code génétique ?',a:'Triplets, 61 codons sens + 3 stop, dégénéré (Met et Trp ont un seul codon), presque universel, non chevauchant.'},
+{c:'ch5',q:'Exceptions mitochondriales du code ?',a:'Chez les mammifères : UGA = Trp, AGA et AGG = stop, AUA = Met.'},
+{c:'ch5',q:'Qu\'est-ce que le wobble ?',a:'La 3e base du codon s\'apparie de façon moins stricte avec la 1re base de l\'anticodon : un même ARNt lit plusieurs codons synonymes.'},
+{c:'ch5',q:'Règles du wobble ?',a:'A lit U ; C lit G ; U lit A ou G ; G lit C ou U ; I (inosine) lit A, U ou C.'},
+{c:'ch5',q:'Combien d\'ARNt minimum pour lire les 61 codons ?',a:'31 (grâce au wobble). Il y a plus d\'ARNt que d\'acides aminés (isoaccepteurs) mais moins que de codons.'},
+{c:'ch5',q:'Réaction catalysée par une aminoacyl-ARNt synthétase ?',a:'1) acide aminé + ATP → aminoacyl-AMP + PPi. 2) transfert sur l\'adénine 3\' de l\'ARNt → aminoacyl-ARNt + AMP. 1 ATP consommé.'},
+{c:'ch5',q:'Double spécificité des synthétases ?',a:'Elles reconnaissent le bon acide aminé et le bon ARNt. Le ribosome, lui, ne vérifie que l\'appariement codon–anticodon.'},
+{c:'ch5',q:'Ribosomes : procaryotes et eucaryotes ?',a:'Procaryotes 70S = 30S (16S) + 50S (23S, 5S). Eucaryotes 80S = 40S (18S) + 60S (28S, 5,8S, 5S).'},
+{c:'ch5',q:'Les trois sites du ribosome ?',a:'A (arrivée de l\'aminoacyl-ARNt), P (peptidyl-ARNt), E (sortie de l\'ARNt déchargé).'},
+{c:'ch5',q:'Rôle de la séquence de Shine-Dalgarno ?',a:'Elle s\'apparie avec l\'extrémité 3\' de l\'ARNr 16S et place la sous-unité 30S sur l\'AUG, dans le site P.'},
+{c:'ch5',q:'Initiation chez les procaryotes : rôle des IF1, IF2, IF3 ?',a:'IF3 : empêche l\'association précoce de la 50S. IF1 : bloque le site A. IF2-GTP : amène le fMet-ARNt dans le site P.'},
+{c:'ch5',q:'Élongation chez les procaryotes : facteurs ?',a:'EF-Tu-GTP amène l\'aminoacyl-ARNt (EF-Ts le régénère) ; peptidyl transférase de l\'ARNr 23S ; EF-G-GTP assure la translocation.'},
+{c:'ch5',q:'Terminaison chez les procaryotes ?',a:'RF1 (UAA, UAG) ou RF2 (UAA, UGA) hydrolysent la liaison peptidyl-ARNt ; RF3 est une GTPase ; RRF + EF-G dissocient le ribosome.'},
+{c:'ch5',q:'Bilan énergétique de la traduction chez les procaryotes ?',a:'1 ATP par ARNt chargé ; 1 GTP à l\'initiation ; 2 GTP par cycle d\'élongation ; 1 GTP à la terminaison.'},
+{c:'ch5',q:'Formation du complexe 43S ?',a:'ARNt initiateur Met + eIF2-GTP (complexe ternaire) + sous-unité 40S + eIF3 et eIF5, en l\'absence d\'ARNm.'},
+{c:'ch5',q:'Rôle d\'eIF4E, eIF4G, eIF4A ?',a:'eIF4E : fixe la coiffe. eIF4G : adaptateur (lie eIF4E, eIF4A, eIF3 et PABP). eIF4A : hélicase (défait les structures secondaires).'},
+{c:'ch5',q:'Qu\'est-ce que la séquence de Kozak ?',a:'Contexte de l\'AUG d\'initiation chez les eucaryotes : GCC(A/G)CCAUGG ; une purine en −3 et une G en +4 sont les plus importantes.'},
+{c:'ch5',q:'Fin de l\'initiation chez les eucaryotes ?',a:'Quand l\'AUG est reconnu, eIF5 stimule l\'hydrolyse du GTP d\'eIF2 ; la 60S s\'associe (80S). eIF2B recycle eIF2.'},
+{c:'ch5',q:'Qu\'est-ce qu\'une IRES ? Exemple ?',a:'Site d\'entrée interne du ribosome : initiation sans coiffe. Poliovirus : la protéase 2A coupe eIF4G, bloquant la traduction cellulaire coiffe-dépendante.'},
+{c:'ch5',q:'Facteurs d\'élongation et de terminaison eucaryotes ?',a:'eEF1α (≈ EF-Tu), eEF1βγ (≈ EF-Ts), eEF2 (≈ EF-G) ; eRF1 (reconnaît les 3 stops) et eRF3 (GTPase).'},
+{c:'ch5',q:'Comment est fabriquée la sélénocystéine chez les eucaryotes ?',a:'Sur son ARNt (anticodon UCA) : sérine chargée par la sérine-ARNt synthétase → phosphorylée par PSTK → SecS remplace le phosphate par du sélénium (sélénophosphate fait par SPS2).'},
+{c:'ch5',q:'Comment l\'UGA est-il lu comme sélénocystéine ?',a:'Grâce à la séquence SECIS : dans le 3\' UTR chez les eucaryotes (protéines SBP2 et EFsec) ; juste après l\'UGA chez les procaryotes (protéine SelB).'},
+{c:'ch5',q:'Qu\'est-ce que l\'ARNtm et à quoi sert-il ?',a:'ARN à la fois ARNt (chargé d\'alanine) et ARNm. Il libère un ribosome bloqué sur un ARNm sans codon stop (trans-traduction), avec SmpB et EF-Tu ; le peptide tronqué est dégradé.'},
+{c:'ch5',q:'Étapes de la maturation de la préproinsuline ?',a:'Peptide signal (adressage au réticulum) retiré → proinsuline → peptide C retiré → insuline : chaînes A (21 aa) et B (30 aa) reliées par des ponts disulfure.'},
+{c:'ch5',q:'Pourquoi produit-on l\'insuline humaine dans des levures ?',a:'Les bactéries ne forment pas de ponts disulfure (ils se font dans la voie de sécrétion).'},
+// ---- TD
+{c:'td',q:'Comment calcule-t-on le nombre d\'acides aminés à partir de l\'ORF ?',a:'aa = ORF ÷ 3 − 1 (l\'ORF compte le codon stop). Masse ≈ aa × 110 Da.'},
+{c:'td',q:'Position d\'un nucléotide du gène sur l\'ARNm ?',a:'Position sur le gène − somme des introns situés avant ce nucléotide.'},
+{c:'td',q:'Comment calcule-t-on le 5\' UTR et le 3\' UTR ?',a:'5\' UTR = position de l\'AUG − 1. 3\' UTR = taille de l\'ARNm − position du dernier nucléotide du stop.'},
+{c:'td',q:'Comment trouver quel ATG est le bon ?',a:'Celui pour lequel (position du 1er nucléotide du stop − position de l\'ATG) est un multiple de 3 : il ouvre une phase de lecture qui arrive au stop donné.'},
+{c:'td',q:'Exercice du cours : réponses clés ?',a:'Introns de 800 pb ; ARNm 2600 nt ; AUG en 500 ; stop en 2402 ; ORF 1905 nt ; 634 aa ; 5\' UTR 499 ; 3\' UTR 196.'},
+{c:'td',q:'Extension d\'amorce : que faire de l\'amorce antisens ?',a:'Écrire son complément inverse (compléments d\'abord, puis lecture à l\'envers) et le chercher dans la séquence sens.'},
+{c:'td',q:'Quelle enzyme réalise l\'extension d\'amorce sur de l\'ARNm ?',a:'La transcriptase inverse (ADN polymérase ARN-dépendante).'},
+{c:'td',q:'Comment lit-on un gel de séquençage ?',a:'De bas en haut, en 5\' vers 3\' : on lit le brin néosynthétisé. Le brin sens s\'obtient par complément inverse.'},
+{c:'td',q:'Comment trouver le +1 avec extension d\'amorce + séquençage ?',a:'La barre d\'extension est alignée avec une bande du gel : le nucléotide complémentaire sur le brin sens est le +1. Au-dessus de cette bande : le promoteur.'},
+{c:'td',q:'Gel de RT-PCR : à quoi correspond la taille d\'une bande ?',a:'À la somme des exons situés entre les deux amorces.'},
+{c:'td',q:'Deux bandes de 421 et 289 pb : que conclure ?',a:'La différence (132 pb) est la taille d\'un exon présent dans le long ARNm et absent dans le court (exon 3 de 53BP2).'},
+{c:'td',q:'Pourquoi n\'obtient-on parfois qu\'une seule bande ?',a:'Une des amorces est dans l\'exon variable : seul l\'ARNm qui contient cet exon est amplifié.'},
+{c:'td',q:'Carte de restriction : quel contrôle faire ?',a:'Pour une même molécule, la somme des fragments est identique dans toutes les digestions.'},
+{c:'td',q:'Comment déduire la position d\'un site avec une double digestion ?',a:'Le fragment de la simple digestion qui disparaît est celui qui contient le site de l\'autre enzyme ; il est remplacé par deux fragments dont la somme est identique.'},
+{c:'td',q:'Que fait une mutation d\'un site donneur (GU) ?',a:'Elle peut supprimer le site : exon sauté, intron retenu, ou utilisation d\'un site cryptique ; ou créer un nouveau site.'},
+{c:'td',q:'Mécanismes pour obtenir plusieurs protéines à partir d\'un gène ?',a:'Épissage alternatif, codons d\'initiation différents, promoteurs alternatifs, polyadénylation alternative (région codante), édition.'},
+{c:'td',q:'Sujet 2025 : rôle de hnRNP ?',a:'Elle favorise le saut de l\'exon 6 : sans hnRNP, plus d\'APR-S ; en excès, plus d\'APR-T. APR-S protège de l\'apoptose.'},
+{c:'td',q:'Sujet 2025 : tailles et masses des deux protéines ?',a:'APR-T : 335 aa, 36,85 kDa. APR-S : 314 aa, 34,54 kDa (exon 6 = 63 nt = 21 aa en moins).'}
+];
+
+// QCM : c = chapitre, q = question, o = options, a = index de la bonne réponse, e = explication
+const QCM = [
+// ---- Ch.1
+{c:'ch1',q:'Dans l\'expérience de Hershey et Chase, où se trouve la radioactivité des phages marqués au P32 ?',o:['Dans le surnageant','Dans le culot, avec les bactéries','Dans les deux fractions en quantités égales','Nulle part'],a:1,e:'Le P32 marque l\'ADN. Il entre dans la bactérie et se retrouve dans le culot. Le S35 (protéines) reste dans le surnageant.'},
+{c:'ch1',q:'Combien de liaisons hydrogène relient les bases d\'une paire G–C ?',o:['1','2','3','4'],a:2,e:'G–C : 3 liaisons ; A–T : 2 liaisons. C\'est pourquoi la Tm augmente avec le pourcentage de GC.'},
+{c:'ch1',q:'Quelle caractéristique est celle de la forme B de l\'ADN ?',o:['Pas à gauche, 12 pb par tour','10 pb par tour, pas à droite, diamètre de 2 nm','Déshydratée, 11 pb par tour','Un seul sillon'],a:1,e:'Forme B : 10 pb par tour, pas à droite, diamètre 20 Å. La forme Z a un pas à gauche.'},
+{c:'ch1',q:'Qu\'est-ce que l\'effet hyperchrome ?',o:['La baisse d\'absorbance à 260 nm quand l\'ADN est dénaturé','L\'augmentation d\'absorbance à 260 nm quand l\'ADN passe en simple brin','Le changement de couleur de l\'ADN avec le bromure d\'éthidium','La fixation des histones'],a:1,e:'Les bases d\'un ADN simple brin sont accessibles et absorbent davantage à 260 nm que celles d\'un double brin.'},
+{c:'ch1',q:'Quel ADN a la Tm la plus élevée ?',o:['Poly(AT)','ADN à 35 % de GC','ADN à 66 % de GC','Elles sont identiques'],a:2,e:'La Tm augmente avec le pourcentage de GC.'},
+{c:'ch1',q:'Quelle est la composition d\'un nucléosome ?',o:['146 pb autour d\'un octamère H2A, H2B, H3, H4 (×2)','146 pb autour de 4 histones H1','200 pb autour d\'un tétramère H3–H4 seul','60 pb autour d\'un octamère'],a:0,e:'146 pb enroulées 1,65 fois autour d\'un octamère ; l\'histone H1 est à l\'extérieur.'},
+{c:'ch1',q:'Quel est l\'effet de l\'acétylation des histones par une HAT ?',o:['Compaction de la chromatine','Décompaction de la chromatine (charges positives neutralisées)','Dégradation de l\'ADN','Aucun effet sur l\'accessibilité'],a:1,e:'L\'acétylation neutralise des charges + des lysines : l\'interaction avec l\'ADN diminue, la chromatine se décompacte.'},
+{c:'ch1',q:'Quelle enzyme coupe les deux brins de l\'ADN en consommant de l\'ATP ?',o:['Topoisomérase I','Topoisomérase II','ADN ligase','ADN polymérase I'],a:1,e:'Topo II : deux brins, avec ATP. Topo I : un brin, sans ATP.'},
+// ---- Ch.2
+{c:'ch2',q:'Quelle est la composition des ARNr eucaryotes ?',o:['16S, 23S, 5S','18S, 28S, 5,8S, 5S','16S, 18S, 28S','23S, 5S seulement'],a:1,e:'Eucaryotes : 4 ARNr (18S dans la petite sous-unité ; 28S, 5,8S, 5S dans la grande). Les procaryotes en ont 3 (16S, 23S, 5S).'},
+{c:'ch2',q:'Pourquoi l\'ARN est-il moins stable que l\'ADN ?',o:['Il est double brin','Il contient du OH en 2\' sur le ribose','Il contient de la thymine','Il n\'a pas de phosphate'],a:1,e:'Le OH en 2\' du ribose rend la liaison phosphodiester plus facile à rompre.'},
+{c:'ch2',q:'À quelle extrémité de l\'ARNt se fixe l\'acide aminé ?',o:['5\', sur un G','3\', sur l\'adénine de la séquence CCA','Dans la boucle de l\'anticodon','Dans la boucle D'],a:1,e:'L\'extrémité 3\' porte CCA ; l\'acide aminé se fixe sur l\'adénine terminale.'},
+{c:'ch2',q:'Quelle base modifiée se trouve dans l\'anticodon et permet le wobble ?',o:['La pseudouridine','La dihydrouridine','L\'inosine','La ribothymidine'],a:2,e:'L\'inosine (désamination de l\'adénosine) peut s\'apparier avec A, C ou U.'},
+{c:'ch2',q:'Pourquoi utilise-t-on un ADNc pour faire exprimer un gène humain par une bactérie ?',o:['Pour que la bactérie reconnaisse le promoteur humain','Parce que la bactérie ne sait pas éliminer les introns','Pour ajouter une coiffe','Parce que l\'ADN humain est trop long'],a:1,e:'L\'ADNc est copié à partir de l\'ARNm mature et ne contient donc pas d\'introns.'},
+{c:'ch2',q:'Quelle méthode indique la taille d\'un ARN ?',o:['Southern blot','Northern blot','Western blot','Immunoprécipitation de la chromatine'],a:1,e:'Le northern blot détecte un ARN et donne sa taille.'},
+// ---- Ch.3
+{c:'ch3',q:'Après une génération en azote léger, Meselson et Stahl observent :',o:['Une bande lourde','Une bande intermédiaire','Une bande intermédiaire et une bande légère','Une bande légère'],a:1,e:'Une seule bande intermédiaire : l\'hypothèse conservative est éliminée. La bande légère apparaît à la 2e génération.'},
+{c:'ch3',q:'Quelle protéine ouvre l\'ADN au niveau de oriC chez E. coli ?',o:['DnaB','DnaA','DnaG','SSB'],a:1,e:'DnaA se fixe sur les boîtes DnaA d\'oriC et dénature l\'ADN ; DnaB (hélicase) l\'ouvre ensuite.'},
+{c:'ch3',q:'Quelle activité de l\'ADN pol I élimine les amorces ARN ?',o:['Polymérase 5\'→3\'','Exonucléase 3\'→5\'','Exonucléase 5\'→3\'','Ligase'],a:2,e:'L\'exonucléase 5\'→3\' dégrade l\'amorce ; la polymérase comble ensuite le trou. Elle est absente du fragment de Klenow.'},
+{c:'ch3',q:'Que contient le fragment de Klenow ?',o:['Polymérase 5\'→3\' seule','Polymérase 5\'→3\' et exonucléase 3\'→5\'','Exonucléase 5\'→3\' seule','Les trois activités de la pol I'],a:1,e:'C\'est la pol I privée de son exonucléase 5\'→3\' (par protéolyse ménagée).'},
+{c:'ch3',q:'Quelle polymérase assure l\'essentiel de la réplication chez E. coli ?',o:['ADN pol I','ADN pol II','ADN pol III','ADN pol V'],a:2,e:'La pol III (multimérique, très processive, pince β) est la réplicase.'},
+{c:'ch3',q:'Quelle est la fonction de la protéine Tus ?',o:['Elle charge la pince β','Elle se fixe sur Ter et bloque l\'hélicase DnaB','Elle séquestre oriC','Elle répare les mésappariements'],a:1,e:'Tus est une anti-hélicase : elle arrête les fourches sur les séquences Ter.'},
+{c:'ch3',q:'Qu\'est-ce qui empêche une réinitiation précoce de la réplication chez E. coli ?',o:['La gyrase','SeqA qui se fixe sur l\'ADN hémiméthylé','MutS','La ligase'],a:1,e:'Après la réplication, l\'ADN est hémiméthylé ; SeqA le séquestre jusqu\'à ce que Dam le méthyle entièrement.'},
+{c:'ch3',q:'À quel moment du cycle cellulaire se forme le complexe pré-réplicatif (pré-RC) ?',o:['En G1','En S','En G2','En mitose'],a:0,e:'Le pré-RC (ORC, Cdc6, Cdt1, MCM2-7) est mis en place en G1 ; il est activé en S par les kinases.'},
+{c:'ch3',q:'Dans quel ordre s\'assemble le pré-RC ?',o:['MCM, puis ORC, puis Cdc6','ORC, puis Cdc6 et Cdt1, puis MCM2-7','Cdc45, puis GINS, puis MCM','PCNA, puis RFC, puis ORC'],a:1,e:'ORC se fixe sur l\'origine, recrute Cdc6 et Cdt1, puis deux complexes MCM2-7.'},
+{c:'ch3',q:'Que forment Cdc45, MCM2-7 et GINS ?',o:['Le complexe ORC','Le complexe CMG, hélicase de la fourche','La pince PCNA','Le télomère'],a:1,e:'Le complexe CMG est l\'hélicase active de la fourche eucaryote.'},
+{c:'ch3',q:'Quelle protéine empêche la re-réplication en bloquant Cdt1 ?',o:['La géminine','RPA','FEN1','PCNA'],a:0,e:'La géminine bloque Cdt1 ; la phosphorylation et la protéolyse contribuent aussi à empêcher la re-réplication.'},
+{c:'ch3',q:'Quelle polymérase eucaryote synthétise le brin direct ?',o:['Pol α','Pol δ','Pol ε','Pol β'],a:2,e:'ε : brin direct. δ : brin retardé. α : amorce (primase + environ 20 nt d\'ADN).'},
+{c:'ch3',q:'Quel est l\'équivalent eucaryote de la pince β de la pol III ?',o:['RPA','RFC','PCNA','FEN1'],a:2,e:'PCNA est la pince coulissante ; RFC la charge ; RPA correspond à SSB.'},
+{c:'ch3',q:'Pourquoi les extrémités des chromosomes linéaires raccourcissent-elles ?',o:['La pol III s\'arrête avant le bout','La dernière amorce ARN du brin retardé est dégradée et ne peut pas être remplacée par de l\'ADN','Les télomères sont transcrits','La ligase est inactive'],a:1,e:'Aucune polymérase ne peut combler le trou laissé par la dernière amorce, car elle a besoin d\'une amorce.'},
+{c:'ch3',q:'Quelle est la composition de la télomérase humaine ?',o:['TERT (protéine, transcriptase inverse) et TERC (ARN)','Une ADN polymérase seule','Un ARN seul','TERT et une ADN ligase'],a:0,e:'TERC (451 nt) contient la matrice CCCUAA ; TERT synthétise l\'ADN télomérique TTAGGG.'},
+// ---- Ch.4
+{c:'ch4',q:'Quelle ARN polymérase transcrit les gènes codant des protéines ?',o:['ARN pol I','ARN pol II','ARN pol III','La polymérase mitochondriale seule'],a:1,e:'Pol II : ARNm et snARN (gènes de classe II).'},
+{c:'ch4',q:'Quelle polymérase est très sensible à l\'α-amanitine ?',o:['Pol I','Pol II','Pol III à faible dose','Aucune'],a:1,e:'Pol II : très sensible. Pol I : insensible. Pol III : sensible à forte concentration.'},
+{c:'ch4',q:'Quel facteur est commun aux trois ARN polymérases eucaryotes ?',o:['TFIIB','TBP','TFIIH','UBF'],a:1,e:'La TBP fait partie de TFIID, SL1 et TFIIIB.'},
+{c:'ch4',q:'Quelle est la composition de l\'holoenzyme d\'E. coli ?',o:['α₂ββ\'ω seul','α₂ββ\'ω + σ','ββ\' + ρ','σ + NusA'],a:1,e:'Core (α₂ββ\'ω) + facteur σ = holoenzyme (forme d\'initiation).'},
+{c:'ch4',q:'Dans une terminaison ρ-indépendante :',o:['La protéine rho est indispensable','Une épingle à cheveux riche en GC est suivie d\'une suite de U','Une exonucléase 5\'→3\' poursuit la polymérase','La séquence AAUAAA est nécessaire'],a:1,e:'L\'épingle affaiblit l\'hybride ARN–ADN (poly U–A) : dislocation spontanée.'},
+{c:'ch4',q:'Quel est l\'ordre de fixation des facteurs sur un promoteur à boîte TATA (sans Inr) ?',o:['TFIIB, TFIID, TFIIA, pol II','TFIID, TFIIA, TFIIB, pol II + TFIIF, TFIIE, TFIIH','TFIIH, TFIIE, TFIID, pol II','TFII-I, TFIID, TFIIB'],a:1,e:'TFIID est le premier ; TFIIH est le dernier.'},
+{c:'ch4',q:'Sur un promoteur sans TATA mais avec Inr, quel facteur se fixe en premier ?',o:['TFIID','TFIIB','TFII-I','Sp1'],a:2,e:'TFII-I (p120) reconnaît l\'Inr, puis TFIID, puis TFIIB (complexe DIB).'},
+{c:'ch4',q:'Un promoteur sans TATA ni Inr, riche en îlots CpG, provoque :',o:['Un seul site d\'initiation précis','Plusieurs sites d\'initiation, donc plusieurs 5\' UTR de tailles différentes','Aucune transcription','Une transcription par la pol I'],a:1,e:'Sp1 se fixe sur l\'îlot CpG ; l\'initiation a lieu sur une région de 20 à 200 pb.'},
+{c:'ch4',q:'Quelle sous-unité de TFIIH est une hélicase ?',o:['XPB','TBP','TAF1','RAP74'],a:0,e:'XPB ouvre l\'ADN avec l\'ATP ; TFIIH est aussi la kinase de la Ser5 du CTD.'},
+{c:'ch4',q:'Quelle sérine du CTD est phosphorylée par TFIIH ?',o:['Ser2','Ser5','Ser7 uniquement','Aucune'],a:1,e:'TFIIH phosphoryle la Ser5 (initiation) ; P-TEFb phosphoryle la Ser2 (élongation).'},
+{c:'ch4',q:'Combien de fois l\'heptapeptide du CTD est-il répété chez l\'Homme ?',o:['26','45','52','100'],a:2,e:'52 fois chez l\'Homme (26 chez la levure).'},
+{c:'ch4',q:'Quelle enzyme déphosphoryle le CTD en fin de transcription ?',o:['P-TEFb','TFIIH','FCP1','CPSF'],a:2,e:'FCP1 est la phosphatase du CTD : la pol II peut être recyclée.'},
+{c:'ch4',q:'Dans le modèle « torpille » de terminaison :',o:['La pol II est déstabilisée par un changement de conformation seul','Une exonucléase 5\'→3\' dégrade l\'ARN restant et décroche la pol II','Rho se fixe sur l\'ARN','La pol II est dégradée'],a:1,e:'Rat1/Xrn2 dégrade l\'ARN non coiffé en aval du clivage, rattrape la pol II et la décroche.'},
+{c:'ch4',q:'Quel est l\'ordre des enzymes de la coiffe ?',o:['Méthyltransférase, guanylyltransférase, triphosphatase','Triphosphatase, guanylyltransférase, méthyltransférase','Guanylyltransférase, triphosphatase, méthyltransférase','Triphosphatase, méthyltransférase, guanylyltransférase'],a:1,e:'On enlève un phosphate, on ajoute un GMP (liaison 5\'-5\'), puis on méthyle la guanine en N7.'},
+{c:'ch4',q:'Quel est le donneur de méthyle de la méthyltransférase de la coiffe ?',o:['ATP','S-adénosylméthionine','GTP','Acétyl-CoA'],a:1,e:'La SAM devient S-adénosylhomocystéine.'},
+{c:'ch4',q:'Quelle est la position du site donneur d\'épissage ?',o:['Les 2 derniers nucléotides de l\'intron (AG)','Les 2 premiers nucléotides de l\'intron (GU)','Un A situé au milieu de l\'intron','Le premier nucléotide de l\'exon 2'],a:1,e:'Donneur : GU en 5\' de l\'intron. Accepteur : AG en 3\'. Point de branchement : un A dans l\'intron.'},
+{c:'ch4',q:'Quel snRNP est recruté sur le site GU dans le complexe E ?',o:['U1','U2','U4','U6'],a:0,e:'U1 sur le site 5\' (GU) ; SF1 sur le point de branchement ; U2AF sur la zone pyrimidique.'},
+{c:'ch4',q:'Quelle liaison inhabituelle se forme dans le lasso lors de la 1re transestérification ?',o:['Une liaison 3\'-5\'','Une liaison 2\'-5\'','Une liaison 5\'-5\'','Une liaison hydrogène'],a:1,e:'Le 2\'-OH de l\'adénine du point de branchement attaque le phosphate du site 5\' : liaison 2\'-5\'.'},
+{c:'ch4',q:'Quel mode d\'épissage conserve l\'intron dans l\'ARNm ?',o:['Exon sauté','Exon étendu','Intron retenu','Exons alternatifs'],a:2,e:'L\'intron retenu reste dans le transcrit et devient un exon.'},
+{c:'ch4',q:'Le gène calcitonine / CGRP est un exemple de :',o:['Édition de l\'ARN','Épissage alternatif tissu-spécifique','Polyadénylation uniquement','Mutation de site d\'épissage'],a:1,e:'Thyroïde : exons 1-2-3-4 (calcitonine). Neurones : exons 1-2-3-5 (CGRP).'},
+{c:'ch4',q:'Quelle séquence est reconnue par CPSF ?',o:['La boîte TATA','AAUAAA','GU','CCAAT'],a:1,e:'AAUAAA est le signal de polyadénylation, 10 à 35 nt avant le site de clivage.'},
+{c:'ch4',q:'Quelle enzyme ajoute la queue poly(A) ?',o:['CPSF','CstF','Poly(A) polymérase (PAP)','Terminal transférase'],a:2,e:'La PAP ajoute les A à partir d\'ATP ; PAB se fixe sur la queue.'},
+{c:'ch4',q:'Quels ARNm n\'ont pas de queue poly(A) ?',o:['Ceux des histones','Ceux de la globine','Tous les ARNm eucaryotes','Ceux de la pol II'],a:0,e:'Les ARNm des histones sont seulement clivés.'},
+{c:'ch4',q:'Dans l\'édition de l\'ARN de ApoB intestinale :',o:['A est désaminée en I','C est désaminée en U et le codon CAA devient UAA (stop)','Des U sont insérés','Un intron est retenu'],a:1,e:'APOBEC1 désamine la cytosine : codon stop prématuré, ApoB48 (forme courte) au lieu d\'ApoB100.'},
+{c:'ch4',q:'Quelle enzyme transforme A en I dans l\'ARNm du récepteur GluR2 ?',o:['APOBEC1','ADAR','TUTase','Poly(A) polymérase'],a:1,e:'ADAR : CAG (Gln) devient CIG, lu comme Arg.'},
+{c:'ch4',q:'Dans un gène d\'ARNt (classe III), où est le promoteur ?',o:['En amont du +1','À l\'intérieur du gène (boîtes A et B)','À l\'extrémité 3\'','Dans l\'enhancer'],a:1,e:'Les boîtes A et B, dans la partie transcrite, sont reconnues par TFIIIC.'},
+{c:'ch4',q:'Quel complexe fixe d\'abord l\'UBF sur un promoteur de classe I ?',o:['L\'UCE et le CE','La boîte TATA','Le site rut','Les boîtes A et B'],a:0,e:'UBF se fixe sur l\'UCE et le CE ; SL1 (TBP + 3 TAF I) puis l\'ARN pol I arrivent ensuite.'},
+// ---- Ch.5
+{c:'ch5',q:'Combien de codons stop y a-t-il dans le code standard ?',o:['1','2','3','4'],a:2,e:'UAA, UAG, UGA. Ils sont lus par des facteurs de libération, pas par des ARNt.'},
+{c:'ch5',q:'Quels acides aminés n\'ont qu\'un seul codon ?',o:['Leu et Ser','Met et Trp','Arg et Gly','Aucun'],a:1,e:'Met : AUG ; Trp : UGG.'},
+{c:'ch5',q:'Dans les mitochondries de mammifères, UGA code :',o:['Un arrêt','Le tryptophane','La méthionine','La sélénocystéine'],a:1,e:'UGA = Trp ; AGA et AGG = stop ; AUA = Met.'},
+{c:'ch5',q:'Un ARNt d\'anticodon 5\'-GAA-3\' (Phe) peut lire :',o:['UUC seulement','UUC et UUU','UUU et UUA','UUC et UUG'],a:1,e:'La base G en position wobble s\'apparie avec C ou U : codons UUC et UUU.'},
+{c:'ch5',q:'Combien d\'ARNt au minimum faut-il pour lire les 61 codons sens ?',o:['20','31','61','48'],a:1,e:'31 grâce au wobble (une quarantaine existent réellement).'},
+{c:'ch5',q:'Quel est le coût énergétique de la charge d\'un ARNt par une synthétase ?',o:['1 GTP','1 ATP','2 ATP','Aucun'],a:1,e:'L\'ATP est transformé en AMP + PPi.'},
+{c:'ch5',q:'Quel ARNr porte l\'activité peptidyl transférase chez les procaryotes ?',o:['16S','23S','5S','28S'],a:1,e:'L\'ARNr 23S de la 50S (28S chez les eucaryotes) : c\'est un ribozyme.'},
+{c:'ch5',q:'À quoi sert la séquence de Shine-Dalgarno ?',o:['À fixer la 30S sur l\'ARNm par appariement avec l\'ARNr 16S','À couper l\'ARNm','À recruter eIF4E','À terminer la traduction'],a:0,e:'Elle s\'apparie avec l\'extrémité 3\' de l\'ARNr 16S et positionne l\'AUG dans le site P.'},
+{c:'ch5',q:'Quel facteur amène l\'ARNt initiateur chez les procaryotes ?',o:['IF1','IF2-GTP','IF3','EF-Tu'],a:1,e:'IF2-GTP prend en charge le fMet-ARNt (EF-Tu ne le prend pas en charge).'},
+{c:'ch5',q:'Quelle est la fonction d\'EF-G ?',o:['Amener l\'ARNt dans le site A','Assurer la translocation (avec le GTP)','Reconnaître le codon stop','Charger l\'ARNt'],a:1,e:'EF-G-GTP déplace le ribosome d\'un codon (sites A, P, E).'},
+{c:'ch5',q:'Quel facteur reconnaît UAA et UGA chez les procaryotes ?',o:['RF1','RF2','RF3','RRF'],a:1,e:'RF1 : UAA, UAG. RF2 : UAA, UGA. RF3 : GTPase.'},
+{c:'ch5',q:'Combien de GTP sont consommés par cycle d\'élongation chez les procaryotes ?',o:['1','2','3','0'],a:1,e:'Un pour EF-Tu et un pour EF-G.'},
+{c:'ch5',q:'Quelle séquence entoure l\'AUG d\'initiation eucaryote (Kozak) ?',o:['Purine en −3 et G en +4','Pyrimidine en −3 et A en +4','AGGAGG en amont','TATAAT en amont'],a:0,e:'Consensus GCC(A/G)CCAUGG : les positions −3 (purine) et +4 (G) sont les plus importantes.'},
+{c:'ch5',q:'Quel facteur est recyclé par eIF2B ?',o:['eIF2','eIF4E','eIF3','eRF1'],a:0,e:'eIF2B remplace le GDP d\'eIF2 par du GTP.'},
+{c:'ch5',q:'Quel facteur fixe la coiffe de l\'ARNm ?',o:['eIF4A','eIF4E','eIF4G','eIF2'],a:1,e:'eIF4E fixe la coiffe ; eIF4G est l\'adaptateur ; eIF4A est l\'hélicase.'},
+{c:'ch5',q:'Qu\'est-ce que le complexe 43S ?',o:['40S + eIF2-GTP + Met-ARNt + eIF3 et eIF5, sans ARNm','80S sans ARNm','40S + ARNm + eIF4','60S + eIF2'],a:0,e:'À l\'inverse des procaryotes, l\'ARNt initiateur se fixe à la petite sous-unité avant l\'ARNm.'},
+{c:'ch5',q:'Que fait la protéase 2A du poliovirus ?',o:['Elle coupe eIF4G','Elle coupe eIF2','Elle dégrade les ribosomes','Elle ajoute une coiffe'],a:0,e:'La traduction coiffe-dépendante est bloquée ; l\'ARN viral est traduit par son IRES.'},
+{c:'ch5',q:'Quel facteur reconnaît les trois codons stop chez les eucaryotes ?',o:['eRF1','eRF3','eEF2','RRF'],a:0,e:'eRF1 reconnaît UAA, UAG, UGA ; eRF3 est une GTPase.'},
+{c:'ch5',q:'Où se trouve la séquence SECIS chez les eucaryotes ?',o:['Juste après l\'UGA, dans la région codante','Dans le 3\' UTR','Dans le promoteur','Dans la coiffe'],a:1,e:'Chez les procaryotes, elle est juste après l\'UGA ; chez les eucaryotes, dans le 3\' UTR (SBP2 et EFsec).'},
+{c:'ch5',q:'À quoi sert l\'ARNtm ?',o:['À libérer un ribosome bloqué sur un ARNm sans codon stop','À lire le codon AUG','À charger la sélénocystéine','À couper les introns'],a:0,e:'C\'est la trans-traduction : l\'ARNtm (alanine) agit à la fois comme ARNt et comme ARNm.'},
+{c:'ch5',q:'Pourquoi produit-on l\'insuline humaine dans des levures ?',o:['Les bactéries ne forment pas de ponts disulfure','Les levures n\'ont pas d\'introns','Les bactéries n\'ont pas de ribosomes','L\'insuline est un ARN'],a:0,e:'Les ponts disulfure se forment dans la voie de sécrétion, absente chez les bactéries.'},
+// ---- TD / calculs
+{c:'td',q:'Un ORF (stop compris) fait 1008 nt. Combien d\'acides aminés ?',o:['336','335','334','1008'],a:1,e:'1008 ÷ 3 − 1 = 335 (on retire le codon stop).'},
+{c:'td',q:'Une protéine de 335 acides aminés a une masse d\'environ :',o:['3,35 kDa','36,85 kDa','110 kDa','335 kDa'],a:1,e:'335 × 110 Da = 36 850 Da.'},
+{c:'td',q:'Un gène a 3 introns de 800 pb. Un nucléotide est en position 4802 sur le gène, dans l\'exon 4. Sa position sur l\'ARNm est :',o:['4802','2402','1601','4002'],a:1,e:'4802 − 3 × 800 = 2402.'},
+{c:'td',q:'L\'AUG est en position 500 sur l\'ARNm de 2600 nt. Le 5\' UTR fait :',o:['500 nt','499 nt','501 nt','2100 nt'],a:1,e:'5\' UTR = position de l\'AUG − 1 = 499.'},
+{c:'td',q:'Les exons 1 à 8 font 755 nt. Le stop est en position 330 de l\'exon 9. Position du T du stop sur l\'ARNm ?',o:['330','755','1085','1086'],a:2,e:'755 + 330 = 1085.'},
+{c:'td',q:'Le stop commence en 1085. Deux ATG possibles : 34 et 80. Lequel donne un ORF cohérent ?',o:['34 : 1051 est un multiple de 3','80 : 1005 est un multiple de 3','Les deux','Aucun'],a:1,e:'1085 − 80 = 1005 = 3 × 335 ; 1085 − 34 = 1051 (pas multiple de 3).'},
+{c:'td',q:'Un bloc « promoteur + exon 1 » fait 159 pb ; 50 nt précèdent le +1. L\'exon 1 fait :',o:['50 nt','109 nt','159 nt','110 nt'],a:1,e:'159 − 50 = 109 nt.'},
+{c:'td',q:'Le complément inverse de 5\'-GATTACA-3\' est :',o:['5\'-CTAATGT-3\'','5\'-TGTAATC-3\'','5\'-ACATTAG-3\'','5\'-GTAATCT-3\''],a:1,e:'On écrit d\'abord le complément (CTAATGT), puis on le lit à l\'envers : TGTAATC (5\' vers 3\').'},
+{c:'td',q:'Quelle enzyme réalise une extension d\'amorce sur de l\'ARNm ?',o:['ADN polymérase I','ARN polymérase II','Transcriptase inverse','Taq polymérase seule'],a:2,e:'La transcriptase inverse copie l\'ARN en ADN à partir de l\'amorce.'},
+{c:'td',q:'Un gel de séquençage se lit de bas en haut. On obtient la séquence :',o:['Du brin matrice de la réaction, en 3\' vers 5\'','Du brin néosynthétisé, en 5\' vers 3\'','Du brin sens, en 3\' vers 5\'','De l\'amorce uniquement'],a:1,e:'Les petits fragments (bas) sont l\'extrémité 5\' du brin synthétisé.'},
+{c:'td',q:'Le produit d\'extension d\'amorce est aligné avec un G du gel de séquençage. Le +1 sur le brin sens est :',o:['Un G','Un C','Un A','Un T'],a:1,e:'Le nucléotide complémentaire d\'un G est un C : le +1 est une cytosine.'},
+{c:'td',q:'Deux bandes de RT-PCR font 421 et 289 pb. Que vaut la différence et que représente-t-elle ?',o:['132 pb : un exon absent de l\'ARNm court','710 pb : la somme des deux','289 pb : un intron','Aucune information'],a:0,e:'421 − 289 = 132 pb : l\'exon variable.'},
+{c:'td',q:'Digestion d\'un ADNc : fragments 590, 486, 377. Combien de sites de restriction pour cette enzyme ?',o:['1','2','3','4'],a:1,e:'3 fragments = 2 sites (molécule linéaire). La somme est 1453 pb.'},
+{c:'td',q:'Dans une double digestion, le fragment de 486 pb disparaît et deux fragments de 378 et 108 pb apparaissent. Que conclure ?',o:['Le 2e enzyme coupe dans le fragment de 486 pb','Le 2e enzyme coupe dans le fragment de 590 pb','Les deux enzymes coupent au même site','Il y a une erreur de gel'],a:0,e:'378 + 108 = 486 : le second site est à l\'intérieur du fragment de 486 pb.'},
+{c:'td',q:'Deux ADNc de 1453 et 1390 pb. Quelle conclusion ?',o:['Un exon de 63 nt est absent de l\'ARNm court','Un intron de 63 pb est retenu','Un promoteur différent','Une polyadénylation différente'],a:0,e:'1453 − 1390 = 63 nt : exon 6 sauté dans APR-S.'},
+{c:'td',q:'Dans le sujet 2025, la surexpression de hnRNP dans le gène sauvage donne :',o:['Seulement APR-T','Seulement APR-S','Ni l\'un ni l\'autre','Deux fois plus d\'APR-T'],a:1,e:'hnRNP favorise le saut de l\'exon 6 : plus d\'APR-S, plus d\'APR-T.'},
+{c:'td',q:'Dans le gène muté du sujet 2025, APR-S n\'apparaît jamais. Que conclure ?',o:['Le site donneur muté suit l\'exon 6 : l\'exon 6 est toujours inclus','hnRNP est inactive','Le gène n\'est plus transcrit','L\'ARNm est dégradé'],a:0,e:'La mutation rend l\'inclusion de l\'exon 6 insensible à hnRNP : seul APR-T est produit.'}
+];
+
+(function(){
+'use strict';
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fr=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:1});
+
+/* ---------- stockage (sans planter si indisponible) ---------- */
+const mem={};
+const store={
+  get(k,d){try{const v=localStorage.getItem('gme:'+k);if(v!==null)return JSON.parse(v);}catch(e){}return (k in mem)?mem[k]:d;},
+  set(k,v){mem[k]=v;try{localStorage.setItem('gme:'+k,JSON.stringify(v));}catch(e){}}
+};
+
+const CH=CHAPTERS.map(c=>({id:c.id,short:c.short}));
+const chShort=id=>(CH.find(c=>c.id===id)||{}).short||id;
+const allSections=CHAPTERS.flatMap(c=>c.sections.map(s=>s.id));
+
+const S={
+  tab:store.get('tab','fiche'),
+  ch:store.get('ch',CHAPTERS[0].id),
+  mode:'lecture',
+  master:store.get('master',{}),
+  cardStatus:store.get('cards',{}),
+  last:store.get('qcmLast',null),
+  cards:{sel:new Set(CH.map(c=>c.id)),hideKnown:false,queue:[],i:0,flipped:false,missed:new Set(),total:0,done:false,started:false},
+  qcm:{phase:'setup',sel:new Set(CH.map(c=>c.id)),n:20,mode:'train',qs:[],i:0,confirmEnd:false}
+};
+
+/* ---------- texte enrichi ---------- */
+function fmt(s,mem){
+  let t=esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  return t.replace(/\{\{(.+?)\}\}/g,(m,x)=>mem?'<button type="button" class="cl" aria-pressed="false" title="Cliquer pour révéler">'+x+'</button>':'<span class="cl">'+x+'</span>');
+}
+function blockHTML(b,m){
+  switch(b.t){
+    case 'p':return '<p>'+fmt(b.x,m)+'</p>';
+    case 'ul':return '<ul>'+b.items.map(i=>'<li>'+fmt(i,m)+'</li>').join('')+'</ul>';
+    case 'steps':return '<ol>'+b.items.map(i=>'<li>'+fmt(i,m)+'</li>').join('')+'</ol>';
+    case 'key':return '<div class="key">'+fmt(b.x,m)+'</div>';
+    case 'warn':return '<div class="warn">'+fmt(b.x,m)+'</div>';
+    case 'table':return '<div class="tw" tabindex="0"><table><thead><tr>'+b.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+      b.rows.map(r=>'<tr>'+r.map(c=>'<td>'+fmt(c,m)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  }
+  return '';
+}
+
+/* ---------- en-tête / stats ---------- */
+function updateStats(){
+  const ms=allSections.filter(id=>S.master[id]).length;
+  const known=Object.values(S.cardStatus).filter(v=>v===1).length;
+  let h='Sections maîtrisées <b>'+ms+'/'+allSections.length+'</b> · Cartes sues <b>'+known+'/'+CARDS.length+'</b>';
+  if(S.last)h+=' · Dernier QCM <b>'+S.last.pct+' %</b>';
+  $('#stats').innerHTML=h;
+}
+function setTab(t){
+  S.tab=t;store.set('tab',t);
+  $$('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  render();window.scrollTo(0,0);
+}
+function chipsHTML(selFn,attr){
+  return '<div class="chips" role="group" aria-label="Chapitres">'+CH.map(c=>'<button type="button" class="chip" '+attr+'="'+c.id+'" aria-pressed="'+(selFn(c.id)?'true':'false')+'">'+esc(c.short)+'</button>').join('')+'</div>';
+}
+
+/* ---------- FICHE ---------- */
+function renderFiche(){
+  const idx=CHAPTERS.findIndex(c=>c.id===S.ch);const ch=CHAPTERS[idx];
+  const m=S.mode==='memo';
+  let h=chipsHTML(id=>id===S.ch,'data-ch');
+  h+='<div class="bar"><div class="seg" role="group" aria-label="Mode">'+
+    [['lecture','Lecture'],['memo','Mémorisation'],['recit','Récitation']].map(x=>'<button type="button" data-mode="'+x[0]+'" aria-pressed="'+(S.mode===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  if(m)h+='<button type="button" class="btn" id="revAll">Tout révéler</button><span class="muted" id="clcount"></span>';
+  if(S.mode==='recit')h+='<button type="button" class="btn" id="showAll">Tout afficher</button>';
+  h+='</div>';
+  const hints={lecture:'Les termes à retenir sont surlignés.',memo:'Les termes à retenir sont cachés : essaie de les retrouver, puis clique dessus pour vérifier.',recit:'Seuls les titres sont visibles : récite la section de mémoire, puis affiche-la pour te corriger.'};
+  h+='<p class="hint">'+hints[S.mode]+'</p>';
+  const done=ch.sections.filter(s=>S.master[s.id]).length;
+  h+='<h2 class="chtitle">'+esc(ch.title)+'</h2>';
+  h+='<div class="bar"><div class="meter" aria-hidden="true"><i id="mbar" style="width:'+Math.round(100*done/ch.sections.length)+'%"></i></div><span class="muted" id="mtxt">'+done+'/'+ch.sections.length+' sections maîtrisées</span></div>';
+  ch.sections.forEach(s=>{
+    const ok=!!S.master[s.id];
+    h+='<article class="sec" id="'+s.id+'"><div class="sec-h"><h3>'+esc(s.title)+'</h3><button type="button" class="master" data-master="'+s.id+'" aria-pressed="'+ok+'">'+(ok?'✓ Maîtrisé':'Marquer maîtrisé')+'</button></div>';
+    if(S.mode==='recit'){
+      h+='<div class="rec-cover"><button type="button" class="btn" data-toggle="'+s.id+'">Afficher la section</button></div><div class="body" hidden>'+s.blocks.map(b=>blockHTML(b,false)).join('')+'</div>';
+    }else{
+      h+='<div class="body '+(m?'mem':'')+'">'+s.blocks.map(b=>blockHTML(b,m)).join('')+'</div>';
+    }
+    h+='</article>';
+  });
+  const prev=CHAPTERS[idx-1],next=CHAPTERS[idx+1];
+  h+='<div class="secnav">'+(prev?'<button type="button" class="btn" data-go="'+prev.id+'">← '+esc(prev.short)+'</button>':'<span></span>')+
+    '<span class="choice"><button type="button" class="btn" data-to="cards">Flashcards de ce chapitre</button><button type="button" class="btn primary" data-to="qcm">QCM de ce chapitre</button></span>'+
+    (next?'<button type="button" class="btn" data-go="'+next.id+'">'+esc(next.short)+' →</button>':'<span></span>')+'</div>';
+  $('#view').innerHTML=h;
+  bindFiche();
+  if(m)clozeCount();
+}
+function clozeCount(){
+  const all=$$('.cl');const on=all.filter(x=>x.classList.contains('on')).length;
+  const c=$('#clcount');if(c)c.textContent=on+' / '+all.length+' termes révélés';
+  const b=$('#revAll');if(b)b.textContent=on===all.length?'Tout masquer':'Tout révéler';
+}
+function bindFiche(){
+  const v=$('#view');
+  $$('[data-ch]',v).forEach(b=>b.onclick=()=>{S.ch=b.dataset.ch;store.set('ch',S.ch);renderFiche();window.scrollTo(0,0);});
+  $$('[data-go]',v).forEach(b=>b.onclick=()=>{S.ch=b.dataset.go;store.set('ch',S.ch);renderFiche();window.scrollTo(0,0);});
+  $$('[data-mode]',v).forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;renderFiche();});
+  $$('[data-master]',v).forEach(b=>b.onclick=()=>{
+    const id=b.dataset.master;S.master[id]=!S.master[id];if(!S.master[id])delete S.master[id];store.set('master',S.master);
+    b.setAttribute('aria-pressed',!!S.master[id]);b.textContent=S.master[id]?'✓ Maîtrisé':'Marquer maîtrisé';
+    const ch=CHAPTERS.find(c=>c.id===S.ch);const d=ch.sections.filter(s=>S.master[s.id]).length;
+    $('#mbar').style.width=Math.round(100*d/ch.sections.length)+'%';$('#mtxt').textContent=d+'/'+ch.sections.length+' sections maîtrisées';updateStats();
+  });
+  $$('button.cl',v).forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));clozeCount();});
+  const ra=$('#revAll');if(ra)ra.onclick=()=>{const all=$$('.cl');const on=all.every(x=>x.classList.contains('on'));all.forEach(x=>{x.classList.toggle('on',!on);x.setAttribute('aria-pressed',!on);});clozeCount();};
+  $$('[data-toggle]',v).forEach(b=>b.onclick=()=>{const a=b.closest('article');const body=$('.body',a);body.hidden=!body.hidden;b.textContent=body.hidden?'Afficher la section':'Masquer la section';});
+  const sa=$('#showAll');if(sa)sa.onclick=()=>{const bs=$$('[data-toggle]',v);const anyHidden=bs.some(b=>$('.body',b.closest('article')).hidden);bs.forEach(b=>{const body=$('.body',b.closest('article'));body.hidden=!anyHidden;b.textContent=body.hidden?'Afficher la section':'Masquer la section';});sa.textContent=anyHidden?'Tout masquer':'Tout afficher';};
+  $$('[data-to]',v).forEach(b=>b.onclick=()=>{
+    if(b.dataset.to==='cards'){S.cards.sel=new Set([S.ch]);S.cards.started=false;}
+    else{S.qcm.sel=new Set([S.ch]);S.qcm.phase='setup';}
+    setTab(b.dataset.to);
+  });
+}
+
+/* ---------- FLASHCARDS ---------- */
+function deckIds(){
+  const C=S.cards;
+  return CARDS.map((c,i)=>i).filter(i=>C.sel.has(CARDS[i].c)&&!(C.hideKnown&&S.cardStatus[i]===1));
+}
+function startCards(ids){
+  const C=S.cards;C.queue=shuffle(ids||deckIds());C.i=0;C.flipped=false;C.missed=new Set();C.total=C.queue.length;C.done=C.queue.length===0;C.started=true;
+}
+function renderCards(){
+  const C=S.cards;if(!C.started)startCards();
+  let h='<p class="hint">Lis la question, réponds dans ta tête, retourne la carte, puis dis honnêtement si tu savais. Les cartes « à revoir » reviennent quelques cartes plus tard.</p>';
+  h+=chipsHTML(id=>C.sel.has(id),'data-csel');
+  const n=deckIds().length;
+  h+='<div class="bar"><label class="muted"><input type="checkbox" id="hk" '+(C.hideKnown?'checked':'')+'> Masquer les cartes déjà sues</label><span class="muted">'+n+' carte'+(n>1?'s':'')+' dans la sélection</span><button type="button" class="btn" id="cRestart">Mélanger / recommencer</button></div>';
+  if(C.done){
+    const known=C.total-C.missed.size;
+    h+='<div class="sum"><h2>'+(C.total?'Série terminée':'Aucune carte à afficher')+'</h2>';
+    if(C.total){h+='<div class="big">'+known+'/'+C.total+'</div><p>cartes sues du premier coup.</p>';
+      if(C.missed.size)h+='<p class="muted">'+C.missed.size+' carte'+(C.missed.size>1?'s':'')+' à revoir.</p>';}
+    else h+='<p class="muted">Change la sélection ou décoche « Masquer les cartes déjà sues ».</p>';
+    h+='<div class="acts">'+(C.missed.size?'<button type="button" class="btn primary" id="cMissed">Refaire les cartes à revoir</button>':'')+'<button type="button" class="btn" id="cAgain">Recommencer la série</button></div></div>';
+  }else{
+    const id=C.queue[C.i];const c=CARDS[id];
+    h+='<div class="qhead"><div class="meter" aria-hidden="true"><i style="width:'+Math.round(100*C.i/Math.max(C.queue.length,1))+'%"></i></div><span>Carte '+(C.i+1)+' / '+C.queue.length+'</span></div>';
+    h+='<div class="deck"><button type="button" id="fc" class="fcard '+(C.flipped?'back':'')+'" aria-label="'+(C.flipped?'Réponse. ':'Question. ')+'Cliquer pour retourner la carte"><span class="tag">'+esc(chShort(c.c))+'</span><span class="lab">'+(C.flipped?'Réponse':'Question')+'</span><span class="txt">'+esc(C.flipped?c.a:c.q)+'</span></button>';
+    h+='<div class="acts">'+(C.flipped?'<button type="button" class="btn bad" id="cNo">À revoir</button><button type="button" class="btn good" id="cYes">Je savais</button>':'<button type="button" class="btn primary" id="cFlip">Retourner la carte</button>')+'</div>';
+    h+='<div class="kbd"><kbd>Espace</kbd> retourner · <kbd>K</kbd> je savais · <kbd>R</kbd> à revoir</div></div>';
+  }
+  $('#view').innerHTML=h;
+  const v=$('#view');
+  $$('[data-csel]',v).forEach(b=>b.onclick=()=>{const id=b.dataset.csel;if(C.sel.has(id))C.sel.delete(id);else C.sel.add(id);startCards();renderCards();});
+  $('#hk',v).onchange=e=>{C.hideKnown=e.target.checked;startCards();renderCards();};
+  $('#cRestart',v).onclick=()=>{startCards();renderCards();};
+  const f=$('#fc',v);if(f)f.onclick=flipCard;
+  const fl=$('#cFlip',v);if(fl)fl.onclick=flipCard;
+  const y=$('#cYes',v);if(y)y.onclick=()=>markCard(true);
+  const no=$('#cNo',v);if(no)no.onclick=()=>markCard(false);
+  const mm=$('#cMissed',v);if(mm)mm.onclick=()=>{startCards(Array.from(C.missed));renderCards();};
+  const ag=$('#cAgain',v);if(ag)ag.onclick=()=>{startCards();renderCards();};
+}
+function flipCard(){
+  const C=S.cards;if(C.done)return;C.flipped=!C.flipped;renderCards();
+  const f=$('#fc');if(f){f.classList.add('flip');}
+}
+function markCard(ok){
+  const C=S.cards;if(C.done||!C.flipped)return;
+  const id=C.queue[C.i];
+  if(ok){S.cardStatus[id]=1;}else{S.cardStatus[id]=2;C.missed.add(id);
+    const at=Math.min(C.i+5,C.queue.length);C.queue.splice(at,0,id);}
+  store.set('cards',S.cardStatus);
+  C.i++;C.flipped=false;if(C.i>=C.queue.length)C.done=true;
+  updateStats();renderCards();
+}
+
+/* ---------- QCM ---------- */
+function pool(){return QCM.filter(q=>S.qcm.sel.has(q.c));}
+function buildRun(src){
+  return src.map(q=>{
+    const opts=shuffle(q.o.map((t,i)=>({t:t,ok:i===q.a})));
+    return {c:q.c,q:q.q,e:q.e,opts:opts,ans:null};
+  });
+}
+function startQcm(src){
+  const Q=S.qcm;
+  let qs=src||shuffle(pool());
+  if(!src&&Q.n>0)qs=qs.slice(0,Q.n);
+  Q.qs=buildRun(qs);Q.i=0;Q.phase='run';Q.confirmEnd=false;
+}
+function renderQcm(){
+  const Q=S.qcm;
+  if(Q.phase==='setup')return qcmSetup();
+  if(Q.phase==='run')return qcmRun();
+  return qcmResult();
+}
+function qcmSetup(){
+  const Q=S.qcm;const p=pool().length;
+  let h='<p class="hint">Les questions couvrent le cours (chapitres 1 à 5) et les méthodes de TD. Une seule bonne réponse par question.</p>';
+  h+='<div class="panel"><h3>1 · Chapitres</h3>'+chipsHTML(id=>Q.sel.has(id),'data-qsel')+'<p class="muted" style="margin:6px 0 0">'+p+' question'+(p>1?'s':'')+' disponible'+(p>1?'s':'')+'</p></div>';
+  h+='<div class="panel"><h3>2 · Nombre de questions</h3><div class="seg" role="group">'+[[10,'10'],[20,'20'],[40,'40'],[0,'Toutes']].map(x=>'<button type="button" data-n="'+x[0]+'" aria-pressed="'+(Q.n===x[0])+'">'+x[1]+'</button>').join('')+'</div></div>';
+  h+='<div class="panel"><h3>3 · Mode</h3><div class="seg" role="group">'+[['train','Entraînement'],['exam','Examen']].map(x=>'<button type="button" data-m="'+x[0]+'" aria-pressed="'+(Q.mode===x[0])+'">'+x[1]+'</button>').join('')+'</div><p class="muted" style="margin:8px 0 0">'+(Q.mode==='train'?'Correction et explication après chaque question.':'Tu réponds à tout, puis la correction arrive à la fin, avec une note sur 20.')+'</p></div>';
+  h+='<button type="button" class="btn primary" id="qgo" '+(p?'':'disabled')+'>Commencer le QCM</button>';
+  $('#view').innerHTML=h;const v=$('#view');
+  $$('[data-qsel]',v).forEach(b=>b.onclick=()=>{const id=b.dataset.qsel;if(Q.sel.has(id))Q.sel.delete(id);else Q.sel.add(id);qcmSetup();});
+  $$('[data-n]',v).forEach(b=>b.onclick=()=>{Q.n=+b.dataset.n;qcmSetup();});
+  $$('[data-m]',v).forEach(b=>b.onclick=()=>{Q.mode=b.dataset.m;qcmSetup();});
+  $('#qgo',v).onclick=()=>{startQcm();renderQcm();window.scrollTo(0,0);};
+}
+function qcmRun(){
+  const Q=S.qcm;const q=Q.qs[Q.i];const total=Q.qs.length;const train=Q.mode==='train';
+  const answered=q.ans!==null;const L='ABCD';
+  const nAns=Q.qs.filter(x=>x.ans!==null).length;
+  let h='<div class="qhead"><div class="meter" aria-hidden="true"><i style="width:'+Math.round(100*nAns/total)+'%"></i></div><span>Question '+(Q.i+1)+' / '+total+' · '+esc(chShort(q.c))+'</span></div>';
+  h+='<div class="panel"><div class="qtext">'+esc(q.q)+'</div><ul class="opts">';
+  q.opts.forEach((o,i)=>{
+    let cls='opt',dis='';
+    if(train&&answered){dis=' disabled';if(o.ok)cls+=' ok';else if(q.ans===i)cls+=' ko';}
+    h+='<li><button type="button" class="'+cls+'" data-o="'+i+'" aria-pressed="'+(q.ans===i)+'"'+dis+'><span class="l">'+L[i]+'</span><span>'+esc(o.t)+'</span></button></li>';
+  });
+  h+='</ul>';
+  if(train&&answered){
+    const good=q.opts[q.ans].ok;
+    h+='<div class="fb '+(good?'ok':'ko')+'" role="status"><b>'+(good?'Bonne réponse. ':'Pas tout à fait. ')+'</b>'+(good?'':'La bonne réponse est : <b>'+esc(q.opts.find(o=>o.ok).t)+'</b>. ')+esc(q.e)+'</div>';
+  }
+  h+='</div>';
+  if(!train){
+    h+='<div class="dots" role="group" aria-label="Navigation entre les questions">'+Q.qs.map((x,i)=>'<button type="button" class="dot'+(x.ans!==null?' a':'')+'" data-d="'+i+'"'+(i===Q.i?' aria-current="true"':'')+' aria-label="Question '+(i+1)+(x.ans!==null?' répondue':'')+'">'+(i+1)+'</button>').join('')+'</div>';
+  }
+  const last=Q.i===total-1;
+  h+='<div class="navrow">';
+  h+=(!train?'<button type="button" class="btn" id="qprev" '+(Q.i===0?'disabled':'')+'>← Précédente</button>':'<button type="button" class="btn" id="qquit">Abandonner</button>');
+  if(train){
+    h+='<button type="button" class="btn primary" id="qnext" '+(answered?'':'disabled')+'>'+(last?'Voir le résultat':'Suivante →')+'</button>';
+  }else{
+    const un=total-nAns;
+    h+='<span class="choice">'+(last?'':'<button type="button" class="btn" id="qnext">Suivante →</button>')+
+      '<button type="button" class="btn primary" id="qend">'+(Q.confirmEnd&&un?'Terminer quand même ('+un+' sans réponse)':'Terminer l\'examen')+'</button></span>';
+  }
+  h+='</div>';
+  $('#view').innerHTML=h;const v=$('#view');
+  $$('[data-o]',v).forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+  $$('[data-d]',v).forEach(b=>b.onclick=()=>{Q.i=+b.dataset.d;Q.confirmEnd=false;qcmRun();});
+  const nx=$('#qnext',v);if(nx)nx.onclick=()=>{if(train&&last){finishQcm();}else if(Q.i<total-1){Q.i++;Q.confirmEnd=false;qcmRun();window.scrollTo(0,0);}};
+  const pv=$('#qprev',v);if(pv)pv.onclick=()=>{if(Q.i>0){Q.i--;Q.confirmEnd=false;qcmRun();}};
+  const qe=$('#qend',v);if(qe)qe.onclick=()=>{const un=total-nAns;if(un&&!Q.confirmEnd){Q.confirmEnd=true;qcmRun();}else finishQcm();};
+  const qq=$('#qquit',v);if(qq)qq.onclick=()=>{if(nAns)finishQcm();else{Q.phase='setup';renderQcm();}};
+}
+function pick(i){
+  const Q=S.qcm;if(Q.phase!=='run')return;const q=Q.qs[Q.i];
+  if(Q.mode==='train'&&q.ans!==null)return;
+  q.ans=i;Q.confirmEnd=false;qcmRun();
+}
+function finishQcm(){
+  const Q=S.qcm;Q.phase='result';
+  const ok=Q.qs.filter(q=>q.ans!==null&&q.opts[q.ans].ok).length;
+  const pct=Math.round(100*ok/Q.qs.length);
+  S.last={pct:pct,ok:ok,n:Q.qs.length,mode:Q.mode};store.set('qcmLast',S.last);
+  updateStats();renderQcm();window.scrollTo(0,0);
+}
+function qcmResult(){
+  const Q=S.qcm;const n=Q.qs.length;
+  const good=q=>q.ans!==null&&q.opts[q.ans].ok;
+  const ok=Q.qs.filter(good).length;const bad=Q.qs.filter(q=>!good(q));
+  const note=20*ok/n;
+  let h='<div class="sum"><h2>Résultat</h2><div class="big">'+ok+'/'+n+'</div><p>'+fr(note)+' / 20 · '+Math.round(100*ok/n)+' % de bonnes réponses</p></div>';
+  h+='<div class="panel"><h3>Par chapitre</h3><div class="rows">';
+  CH.forEach(c=>{
+    const qs=Q.qs.filter(q=>q.c===c.id);if(!qs.length)return;
+    const g=qs.filter(good).length;
+    h+='<div class="row"><span>'+esc(c.short)+'</span><div class="meter" aria-hidden="true"><i style="width:'+Math.round(100*g/qs.length)+'%"></i></div><span>'+g+'/'+qs.length+'</span></div>';
+  });
+  h+='</div></div>';
+  h+='<div class="acts" style="justify-content:flex-start;margin-block:12px">'+(bad.length?'<button type="button" class="btn primary" id="qredo">Refaire les '+bad.length+' erreur'+(bad.length>1?'s':'')+'</button>':'')+'<button type="button" class="btn" id="qnew">Nouveau QCM</button></div>';
+  if(bad.length){
+    h+='<h3 style="margin-top:20px">Corrections</h3>';
+    bad.forEach(q=>{
+      h+='<div class="rv"><div class="q">'+esc(q.q)+'</div><p>'+(q.ans===null?'<span class="muted">Pas de réponse.</span>':'Ta réponse : <b style="color:var(--bad)">'+esc(q.opts[q.ans].t)+'</b>')+'</p><p>Bonne réponse : <b style="color:var(--good)">'+esc(q.opts.find(o=>o.ok).t)+'</b></p><p class="muted">'+esc(q.e)+'</p></div>';
+    });
+  }else h+='<p>Aucune erreur. Bravo, tu peux passer au chapitre suivant ou tenter le mode examen sur toutes les questions.</p>';
+  $('#view').innerHTML=h;const v=$('#view');
+  const r=$('#qredo',v);if(r)r.onclick=()=>{
+    const src=bad.map(q=>({c:q.c,q:q.q,e:q.e,o:q.opts.map(o=>o.t),a:q.opts.findIndex(o=>o.ok)}));
+    startQcm(shuffle(src));renderQcm();window.scrollTo(0,0);};
+  $('#qnew',v).onclick=()=>{Q.phase='setup';renderQcm();window.scrollTo(0,0);};
+}
+
+/* ---------- général ---------- */
+function render(){
+  if(S.tab==='cards')renderCards();else if(S.tab==='qcm')renderQcm();else renderFiche();
+}
+document.addEventListener('keydown',e=>{
+  const t=e.target;const tag=t&&t.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(S.tab==='cards'){
+    if(e.key===' '&&t===document.body){e.preventDefault();flipCard();}
+    else if(e.key==='k'||e.key==='K'){markCard(true);}
+    else if(e.key==='r'||e.key==='R'){markCard(false);}
+    else if(e.key==='ArrowRight'&&S.cards.flipped){markCard(true);}
+    else if(e.key==='ArrowLeft'&&S.cards.flipped){markCard(false);}
+  }else if(S.tab==='qcm'&&S.qcm.phase==='run'){
+    const k=['1','2','3','4','a','b','c','d'].indexOf(e.key.toLowerCase());
+    if(k>=0){pick(k%4);}
+    else if(e.key==='Enter'&&t===document.body){const nx=$('#qnext');if(nx&&!nx.disabled)nx.click();}
+  }
+});
+$$('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('#theme').onclick=()=>{
+  const root=document.documentElement;
+  const cur=root.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const nx=cur==='dark'?'light':'dark';root.setAttribute('data-theme',nx);store.set('theme',nx);
+};
+const th=store.get('theme',null);if(th)document.documentElement.setAttribute('data-theme',th);
+if(!['fiche','cards','qcm'].includes(S.tab))S.tab='fiche';
+if(!CHAPTERS.some(c=>c.id===S.ch))S.ch=CHAPTERS[0].id;
+$$('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===S.tab?'page':'false'));
+updateStats();render();
+})();
+
+</script>
+</body>
+</html>
